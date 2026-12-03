@@ -1,0 +1,120 @@
+/* ---------- Roblox Support (help center): blue bar, a white card on gray, the footer ---------- */
+#support { min-height: 100vh; display: flex; flex-direction: column; background: #e3e3e3; color: #393b3d; font-family: "Source Sans 3", "Source Sans Pro", sans-serif; }
+#support[hidden] { display: none; }
+#support a { color: #00a2ff; cursor: pointer; text-decoration: none; }
+#support a:hover { text-decoration: underline; }
+.sup-top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; height: 40px; padding: 0 16px; background: #795548; }
+.sup-logo { display: flex; align-items: center; }
+.sup-logo img { height: 28px; width: 28px; object-fit: contain; filter: none; }
+.sup-back, .sup-apptitle { display: none; }
+.sup-main { flex: 1; width: 100%; max-width: 1010px; margin: 0 auto; padding: 22px 12px 40px; }
+
+.sup-card { background: #fff; padding: 12px 12px 40px; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.sup-crumbs { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0 28px; }
+.sup-crumbs nav { display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; }
+.sup-crumbs i { font-style: normal; color: #757575; }
+.sup-search input {
+  width: 305px; height: 40px; padding: 0 16px 0 40px; border: 1px solid #ddd; border-radius: 20px; font: inherit; font-size: 14px; outline: none;
+  background: #f2f2f2 url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%23b8b8b8" stroke-width="2"><circle cx="10" cy="10" r="6"/><path d="M15 15l5 5"/></svg>') 14px center / 18px no-repeat;
+}
+.sup-search input:focus { border-color: #00a2ff; background-color: #fff; }
+
+.sup-cols { display: grid; grid-template-columns: 165px 1fr; gap: 30px; }
+.sup-side { display: flex; flex-direction: column; gap: 4px; padding-top: 10px; }
+.sup-side b { font-weight: 600; font-size: 15px; color: #191919; margin-bottom: 12px; }
+#support .sup-side a { padding: 10px; font-size: 15px; line-height: 1.5; color: #393b3d; border-radius: 3px; }
+#support .sup-side a.on { background: #00a2ff; color: #fff; }
+#support .sup-side a:hover { text-decoration: none; background: #f2f2f2; }
+#support .sup-side a.on:hover { background: #00a2ff; }
+
+.sup-article { min-width: 0; max-width: 600px; font-size: 15px; line-height: 1.65; }
+.sup-article h1 { font-size: 32px; font-weight: 400; line-height: 1.25; color: #191919; margin: 0 0 40px; }
+.sup-article h2 { font-size: 32px; font-weight: 400; color: #191919; margin: 56px 0 30px; }
+.sup-article h3 { font-size: 22px; font-weight: 400; color: #191919; margin: 40px 0 18px; }
+.sup-article h4 { font-size: 15px; font-weight: 600; color: #191919; margin: 40px 0 16px; }
+.sup-article p { margin: 0 0 22px; padding-left: 10px; }
+.sup-article ol { margin: 0 0 22px 10px; padding-left: 26px; }
+.sup-article li { margin-bottom: 12px; padding-left: 8px; }
+.sup-article figure { margin: -10px 0 22px 10px; }
+.sup-article li figure { margin: 6px 0 0; }
+.sup-article figure img { display: block; max-width: 100%; height: auto; }
+.sup-note { font-style: italic; }
+.sup-links { display: flex; flex-direction: column; gap: 14px; }
+.sup-links.rel { padding-left: 0 !important; }
+.sup-vote { margin: 36px 0; padding: 36px 0; border-block: 1px solid #ddd; text-align: center; }
+.sup-vote p { padding: 0 !important; margin: 0 0 12px !important; color: #191919; }
+.sup-vote div { display: flex; justify-content: center; gap: 12px; }
+.sup-vote button { width: 92px; height: 30px; border: 1px solid #00a2ff; border-radius: 3px; color: #00a2ff; font-size: 13px; background: #fff; }
+.sup-vote button:hover, .sup-vote button.on { background: #00a2ff; color: #fff; }
+.sup-vote small { display: block; margin-top: 18px; font-size: 13px; color: #191919; }
+
+/* Footer: the links and the version dropdown */
+.sup-foot {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-around; gap: 14px 30px;
+  padding: 30px 16px calc(30px + env(safe-area-inset-bottom)); border-top: 1px solid #d6d6d6; font-size: 16px;
+}
+#support .sup-foot a { color: #393b3d; }
+.sup-plat select {
+  height: 30px; padding: 0 26px 0 6px; border: 0; background: transparent; color: #757575; font: inherit; font-size: 16px; cursor: pointer;
+  appearance: none; -webkit-appearance: none;
+  background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%23393b3d" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>') right 4px center / 14px no-repeat;
+}
+
+/* ---------- Contact Us ---------- */
+.sup-h1 { font-size: 36px; font-weight: 400; color: #191919; margin: 10px 0 14px; }
+.sup-contact { display: grid; grid-template-columns: 305px 1fr; gap: 40px; align-items: start; }
+.sup-hero { background: #fff; border-radius: 0 0 32px 0; overflow: hidden; line-height: 0; }
+.sup-hero img { width: 100%; height: auto; }
+.sup-form { display: flex; flex-direction: column; background: #fff; padding: 14px 16px 16px; }
+.sup-form h2 { font-size: 22px; font-weight: 400; color: #191919; margin: 0 0 8px; }
+.sup-form h2:not(:first-child) { margin-top: 14px; margin-bottom: 0; }
+.sup-form input, .sup-form textarea, .sup-select select {
+  width: 100%; border: 1px solid #b8b8b8; border-radius: 2px; padding: 0 12px; font: inherit; font-size: 16px; color: #191919; background: #fff; outline: none;
+}
+.sup-form input { height: 38px; margin-top: 18px; }
+.sup-form input:first-of-type { margin-top: 6px; }
+.sup-form input::placeholder, .sup-form textarea::placeholder { color: #b8b8b8; }
+.sup-form input:focus, .sup-form textarea:focus, .sup-select select:focus { border-color: #00a2ff; }
+.sup-form .bad { border-color: #d86868; }
+.sup-form small { font-size: 12px; color: #b8b8b8; margin-top: 2px; }
+.sup-form label { font-size: 16px; color: #b8b8b8; margin: 18px 0 10px; }
+.sup-form h2 + label { margin-top: 2px; }
+.sup-select select {
+  height: 38px; padding-right: 44px; cursor: pointer; appearance: none; -webkit-appearance: none;
+  background: #fff url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%23191919" stroke-width="2"><path d="M5 9l7 7 7-7"/></svg>') right 16px center / 20px no-repeat;
+}
+.sup-form textarea { height: 110px; padding: 8px 12px; resize: vertical; }
+.sup-err { min-height: 0; margin: 8px 0 0; font-size: 14px; color: #d86868; }
+.sup-err:empty { display: none; }
+.sup-submit { display: flex; justify-content: flex-end; margin-top: 18px; }
+.sup-submit button { width: 183px; height: 32px; border-radius: 2px; background: #00a2ff; color: #fff; font-size: 16px; }
+.sup-submit button:disabled { background: #99daff; cursor: default; }
+.sup-done { font-size: 16px; line-height: 1.5; margin: 10px 0 18px; }
+
+/* ---------- In the app: the help site opens under an app title bar with a back button ---------- */
+#support.sup-in-app .sup-top {
+  justify-content: center; height: calc(44px + env(safe-area-inset-top)); padding-top: env(safe-area-inset-top);
+}
+#support.sup-in-app .sup-logo { display: none; }
+#support.sup-in-app .sup-apptitle { display: block; color: #fff; font-size: 23px; font-weight: 600; }
+#support.sup-in-app .sup-back { display: flex; align-items: center; position: absolute; left: 0; bottom: 0; width: 72px; height: 44px; padding-left: 16px; }
+#support.sup-in-app .sup-back img { width: 24px; height: 24px; }
+.phone-frame #support { width: min(100vw, calc(100dvh * 390 / 844)); height: 100dvh; min-height: 0; margin: 0 auto; overflow-y: auto; }
+
+@media (max-width: 760px) {
+  .sup-crumbs { flex-direction: column; align-items: stretch; padding-bottom: 18px; }
+  .sup-search input { width: 100%; }
+  .sup-cols, .sup-contact { grid-template-columns: 1fr; gap: 12px; }
+  .sup-side { display: none; }
+  .sup-hero { display: none; }
+  .sup-article h1, .sup-article h2 { font-size: 26px; }
+  .sup-article p, .sup-article figure { padding-left: 0; margin-left: 0; }
+  .sup-foot { justify-content: center; font-size: 14px; }
+}
+/* The phone frame is narrow whatever the window is */
+.phone-frame .sup-crumbs { flex-direction: column; align-items: stretch; }
+.phone-frame .sup-search input { width: 100%; }
+.phone-frame .sup-cols, .phone-frame .sup-contact { grid-template-columns: 1fr; gap: 12px; }
+.phone-frame .sup-side, .phone-frame .sup-hero { display: none; }
+.phone-frame .sup-article h1, .phone-frame .sup-article h2 { font-size: 26px; }
+.phone-frame .sup-foot { justify-content: center; font-size: 14px; }

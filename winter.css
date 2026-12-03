@@ -1,0 +1,53 @@
+/* Snowy roller-coaster login landing */
+.pcl-hero { position: relative; overflow: hidden; }
+.pcl-winter { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.pcl-snow-track { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pcl-snow-track path { fill: none; stroke: #fff; stroke-width: 18; stroke-linecap: round; filter: drop-shadow(0 2px 2px rgba(60,118,148,.48)); }
+.pcl-snow-track path + path { stroke-width: 7; opacity: .9; }
+/* Dense flakes drift in two layers across the sky and coaster. */
+.pcl-winter::before, .pcl-winter::after { content: ''; position: absolute; inset: -150px 0 0; pointer-events: none; background-repeat: repeat; }
+.pcl-winter::before {
+  opacity: .96;
+  background-image:
+    radial-gradient(4px 4px at 15px 28px, #fff 98%, transparent),
+    radial-gradient(3px 3px at 52px 91px, #fff 98%, transparent),
+    radial-gradient(4px 4px at 97px 45px, #fff 98%, transparent),
+    radial-gradient(2.5px 2.5px at 128px 116px, #fff 98%, transparent),
+    radial-gradient(3px 3px at 35px 151px, #fff 98%, transparent);
+  background-size: 155px 175px;
+  animation: coaster-snow-fall 9s linear infinite;
+}
+.pcl-winter::after {
+  opacity: .85;
+  background-image:
+    radial-gradient(2.5px 2.5px at 28px 36px, #fff 98%, transparent),
+    radial-gradient(4px 4px at 82px 84px, #fff 98%, transparent),
+    radial-gradient(3px 3px at 143px 24px, #fff 98%, transparent),
+    radial-gradient(2px 2px at 118px 137px, #fff 98%, transparent);
+  background-size: 180px 155px;
+  animation: coaster-snow-fall 14s linear infinite;
+}
+@keyframes coaster-snow-fall { to { transform: translate3d(28px, 220px, 0); } }
+.pcl-snowman { position: absolute; left: clamp(18px, 5vw, 76px); bottom: 28px; width: 78px; height: 116px; filter: drop-shadow(0 5px 5px rgba(35,82,104,.23)); }
+.pcl-snowman i { position: absolute; display: block; font-style: normal; }
+.pcl-snowman .snow-body { left: 8px; bottom: 0; width: 64px; height: 64px; border-radius: 50%; background: radial-gradient(circle at 32% 24%, #fff 0 16%, #eef9ff 56%, #d3e8f2 100%); box-shadow: inset -5px -5px 0 rgba(120,170,190,.12); }
+.pcl-snowman .snow-head { left: 19px; bottom: 54px; width: 43px; height: 43px; border-radius: 50%; background: radial-gradient(circle at 35% 27%, #fff 0 22%, #f0faff 65%, #d7ebf4 100%); }
+.pcl-snowman .snow-hat { z-index: 2; left: 18px; bottom: 91px; width: 46px; height: 8px; border-radius: 3px; background: #314b67; box-shadow: 0 -16px 0 -1px #314b67; }
+.pcl-snowman .snow-eye { z-index: 3; bottom: 78px; width: 4px; height: 4px; border-radius: 50%; background: #263847; }
+.pcl-snowman .eye-left { left: 31px; } .pcl-snowman .eye-right { left: 47px; }
+.pcl-snowman .snow-nose { z-index: 3; left: 37px; bottom: 69px; width: 13px; height: 6px; background: #f49a43; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.pcl-snowman .snow-scarf { z-index: 3; left: 19px; bottom: 55px; width: 43px; height: 8px; border-radius: 5px; background: #df5757; }
+.pcl-snowman .snow-scarf::after { content: ''; position: absolute; left: 28px; top: 4px; width: 8px; height: 17px; border-radius: 0 0 4px 4px; background: #df5757; transform: rotate(-8deg); }
+.pcl-snowman .snow-button { z-index: 3; left: 37px; width: 5px; height: 5px; border-radius: 50%; background: #4a6375; }
+.pcl-snowman .button-one { bottom: 42px; } .pcl-snowman .button-two { bottom: 29px; }
+.pcl-snowman .snow-arm { z-index: -1; top: 65px; width: 30px; height: 3px; border-radius: 2px; background: #79543a; }
+.pcl-snowman .arm-left { left: -10px; transform: rotate(-24deg); } .pcl-snowman .arm-right { right: -9px; transform: rotate(22deg); }
+.pcl-brand, .pcl-card { position: relative; z-index: 2; }
+@media (max-width: 1000px) { .pcl-snowman { transform: scale(.82); transform-origin: left bottom; bottom: 18px; } }
+@media (prefers-reduced-motion: reduce) { .pcl-winter::before, .pcl-winter::after { animation: none; } }
+
+/* Santa cap perched over the Korone wordmark. */
+.pcl-brand .pcl-santa-hat { position: absolute; z-index: 3; left: 7%; top: -12px; width: 66px; height: 54px; transform: rotate(-17deg); pointer-events: none; }
+.pcl-brand .pcl-santa-hat::before { content: ''; position: absolute; inset: 0 2px 7px 3px; background: linear-gradient(145deg, #ff6662, #d92235 76%); clip-path: polygon(2% 83%, 17% 55%, 38% 52%, 66% 5%, 75% 44%, 96% 39%, 83% 84%); }
+.pcl-brand .pcl-santa-hat::after { content: ''; position: absolute; left: 0; bottom: 3px; width: 64px; height: 13px; border-radius: 9px; background: linear-gradient(#fff, #e7f1f6); box-shadow: 0 2px 3px rgba(70,45,45,.22), 54px -30px 0 -2px #fff; }
+@media (max-width: 1000px) { .pcl-brand .pcl-santa-hat { left: 2%; top: -10px; transform: scale(.84) rotate(-17deg); transform-origin: top left; } }

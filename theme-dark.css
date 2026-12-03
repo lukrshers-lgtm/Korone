@@ -1,0 +1,371 @@
+/* Dark theme (LuaApp Themes/DarkTheme.lua): generated from the light styles by swapping their grays for
+   Slate (page), Flint (cards), White / Pumice (text) and Graphite (dividers). Brand colors stay. */
+body.dark { background: #232527; color: #fff; }
+body.dark #site { background: #232527; color: #fff; }
+
+/* site.css */
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .opt { color: #9a9a9a; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .card input, body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .card select { border: 1px solid #656668; background: #393b3d; color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .gender button.on { background: #393b3d; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .gender button.on svg { fill: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .nav-link:hover, body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .nav-search { background: #393b3d; color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .nav-search input::placeholder { color: #bdbebe; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .nav-avatar img { background: #232527; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) #gear-menu { background: #393b3d; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) #gear-menu button { color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) #gear-menu button:hover { background: #232527; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .headshot { background: #232527; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .headshot.big { background: #232527; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .see-all { color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .game-card { background: #393b3d; color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .gc-meta { color: #bdbebe; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .gc-meta svg { fill: #bdbebe; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .no-results { color: #bdbebe; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .detail { background: #393b3d; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .by { color: #bdbebe; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .gd-fav { color: #bdbebe; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .gd-vote svg { fill: #9a9a9a; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .gd-bar.empty { background: #232527; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .stats { border-top: 1px solid #656668; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .stats span { color: #bdbebe; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .desc { background: #393b3d; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .catalog-card { background: #393b3d; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .cc-thumb { background: #232527; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .catalog-card .btn.owned { background: #232527; color: #bdbebe; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .dots i { background: #393b3d; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .chat-app { background: #393b3d; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .convo-hub { border-right: 1px solid #656668; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .hub-head { border-bottom: 1px solid #656668; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) #new-chat { border-bottom: 1px solid #656668; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) #new-chat input, body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) #convo-input { border: 1px solid #656668; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .convo-none { color: #bdbebe; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .convo-item { border-bottom: 1px solid #656668; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .convo-item:hover { background: #232527; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .convo-item.on { background: #232527; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .ci-top time { color: #bdbebe; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .ci-last { color: #bdbebe; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .convo-head { border-bottom: 1px solid #656668; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) #convo-msgs .msg { background: #232527; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) #convo-form { border-top: 1px solid #656668; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .convo-empty { color: #bdbebe; background: #393b3d; }
+body.dark.app #site { background: #232527; }
+body.dark.app #site { background: #232527; }
+body.dark.app :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .app-bottom { background: #393b3d; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .app-bottom a { color: #bdbebe; }
+body.dark.app :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .hello h2 { color: #fff; }
+body.dark.app :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .sec-head h2 { color: #fff; }
+body.dark.app :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .game-card { color: #fff; }
+body.dark.app :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .game-card > img { background: #232527; }
+body.dark.app :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .gc-count { color: #bdbebe; }
+body.dark.app :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .convo-head { color: #bdbebe; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .ae-left { background: #393b3d; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .ae-type button { color: #bdbebe; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .ae-scale h3 { color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .ae-scale label, body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .ae-scale-page label { color: #bdbebe; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .ae-scale-page label { color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .ae-pc-tabs { background: #393b3d; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .ae-pc-tab > button { color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .ae-drop { background: #393b3d; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .ae-drop button { color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .ae-drop button:hover { background: #232527; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .ae-page-title { color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .ae-skin { background: #393b3d; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .ae-item { background: #393b3d; color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .ae-item img { background: #393b3d; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .ae-item span { border-top: 1px solid #656668; }
+body.dark.app :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .ae-loading { background: #393b3d; }
+body.dark.app :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .ae-menu { background: #232527; }
+body.dark.app :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .ae-head { background: #393b3d; border-top: 1px solid #656668; border-bottom: 1px solid #656668; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .ae-cat { background: #393b3d; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .ae-ring { border: 2px solid #656668; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .ae-tabs button { border-right: 1px solid #656668; color: #fff; }
+body.dark.app :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .ae-page-title { color: #fff; }
+body.dark.app :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .ae-cats { background: #393b3d; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .ae-cats button { background: #393b3d; border: 2px solid #656668; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .more-list { background: #393b3d; border-top: 1px solid #656668; border-bottom: 1px solid #656668; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .more-row { color: #fff; background: #393b3d; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .more-row:active { background: #232527; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .more-row + .more-row::before { background: #232527; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .more-arrow { stroke: #9a9a9a; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .device { color: #bdbebe; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) #convo-device { color: #bdbebe; }
+body.dark.tablet :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .hello .headshot { background: #393b3d; }
+body.dark.tablet :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .more-list { border: 1px solid #656668; }
+body.dark.tablet :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .ae-tabs { background: #393b3d; }
+body.dark.tablet :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .ae-tabs button { color: #bdbebe; }
+body.dark.tablet :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .ae-tabs button + button::before { background: #232527; }
+body.dark.tablet :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .ae-cats i { border: 1.5px solid #656668; }
+body.dark.tablet :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .ae-cats span { color: #bdbebe; }
+body.dark.tablet :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .ae-skin { background: #393b3d; }
+body.dark.tablet :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .ae-scrollbar { background: #393b3d; }
+body.dark.tablet :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .convo-hub { border-right: 1px solid #656668; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .create-item { background: #393b3d; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .create-item img { background: #232527; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .ci-status { color: #bdbebe; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .ci-time { color: #bdbebe; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .ci-buttons .btn:not(.blue) { background: #393b3d; color: #fff; border-color: #656668; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .retry-btn { border: 1px solid #656668; background: #393b3d; color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .cc-price { color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .al-box { background: #393b3d; color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .al-box h3 { border-bottom: 1px solid #656668; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .al-after { color: #bdbebe; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .btn.gray { background: #393b3d; color: #fff; border-color: #656668; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .btn.gray:hover { background: #232527; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .shirt-up { background: #393b3d; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .shirt-pick { border: 2px dashed #656668; color: #bdbebe; background: #232527; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .shirt-up.picked .shirt-pick { border-color: #656668; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) #shirt-name { border: 1px solid #656668; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .stream-box { background: #393b3d; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .stream-box h2 { color: #fff; border-bottom: 1px solid #656668; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .stream-item { border-bottom: 1px solid #656668; color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .stream-item.new { background: #232527; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .stream-item:active { background: #232527; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .si-text q { color: #bdbebe; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .si-text time { color: #bdbebe; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .stream-none { color: #bdbebe; }
+body.dark.app :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .gd-more { border: 1px solid #656668; background: #393b3d; }
+body.dark .ctx-box { background: #393b3d; }
+body.dark .ctx-item { color: #fff; }
+body.dark .ctx-item + .ctx-item { border-top: 1px solid #656668; }
+body.dark .ctx-item:active { background: #232527; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .share-inner { background: #393b3d; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .share-game { border-bottom: 1px solid #656668; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .share-game b { color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .share-game span { color: #bdbebe; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .share-row { border-bottom: 1px solid #656668; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .share-row b { color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .share-row .btn.sent { background: #393b3d; color: #bdbebe; border: 1px solid #656668; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .share-none { color: #bdbebe; }
+body.dark.tablet :is(#site, #alert, .pick, #gd-menu, #p3d-modal) #page-share { border-top: 10px solid #656668; }
+body.dark.tablet :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .share-inner { border-left: 1px solid #656668; border-right: 1px solid #656668; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .shared-game { background: #393b3d; border: 1px solid #656668; color: #fff; }
+body.dark.app :is(#site, #alert, .pick, #gd-menu, #p3d-modal) #page-games, body.dark.app :is(#site, #alert, .pick, #gd-menu, #p3d-modal) #page-gameslist { background: #232527; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .dd-btn { background: #393b3d; border: 1px solid #656668; color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .dd-btn svg { stroke: #bdbebe; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .dd-list { background: #393b3d; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .dd-list button { color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .dd-list button + button { border-top: 1px solid #656668; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .dd-list button:active { background: #232527; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .gl-title { color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .ptr { background: #393b3d; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .pw-eye svg { stroke: #bdbebe; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .su-submit.busy .spinner { border-top-color: #656668; }
+body.dark.app :is(#site, #alert, .pick, #gd-menu, #p3d-modal) #signup, body.dark.app :is(#site, #alert, .pick, #gd-menu, #p3d-modal) #login { background: #393b3d; color: #fff; }
+body.dark.app :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .sheet-bar { background: #393b3d; border-bottom: 1px solid #656668; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .sheet-title { color: #fff; }
+body.dark.app :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .card .lbl { color: #bdbebe; }
+body.dark.app :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .card .opt { color: #9a9a9a; }
+body.dark.app :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .card input, body.dark.app :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .card select { border-color: #656668; }
+body.dark.app :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .gender button { background: #232527; }
+body.dark.app :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .gender svg { fill: #bdbebe; }
+body.dark.app :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .fine { color: #fff; }
+body.dark.app :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .su-have, body.dark.app :is(#site, #alert, .pick, #gd-menu, #p3d-modal) #login .swap { color: #bdbebe; }
+body.dark.app :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .su-suggest { color: #bdbebe; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .ae-hat { background: #393b3d; border: 1px solid #656668; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .ae-opts-menu, body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .ae-details { background: #393b3d; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .ae-opts-menu > * { border-bottom: 1px solid #656668; color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .ae-opts-title { color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .ae-opts-menu button:active, body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .ae-details button:active { background: #232527; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .ae-details-info b { color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .ae-details-by, body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .ae-details-type { color: #bdbebe; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .ae-details p { color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .ae-details .ae-opt-cancel { border-top: 1px solid #656668; color: #fff; }
+body.dark.pc :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .ae-rec-head h4 { color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .chat-time span { background: #232527; color: #bdbebe; }
+body.dark.app :is(#site, #alert, .pick, #gd-menu, #p3d-modal) #convo-msgs { background: #232527; }
+body.dark.app :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .msg-thumb img { background: #232527; }
+body.dark.app :is(#site, #alert, .pick, #gd-menu, #p3d-modal) #convo-msgs .msg { background: #393b3d; color: #fff; }
+body.dark.app :is(#site, #alert, .pick, #gd-menu, #p3d-modal) #convo-form { background: #393b3d; border-top: 1px solid #656668; }
+body.dark.app :is(#site, #alert, .pick, #gd-menu, #p3d-modal) #convo-input { border: 1px solid #656668; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .gd-servers-none { color: #bdbebe; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .gd-server { background: #393b3d; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .gs-info { color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .gs-player { color: #fff; }
+body.dark.app :is(#site, #alert, .pick, #gd-menu, #p3d-modal) #landing { background: #232527; color: #fff; }
+body.dark.app :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .land-info { color: #bdbebe; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .wl-slide h2 { color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .wl-slide p { color: #bdbebe; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .wl-dots i { background: #232527; }
+body.dark.app :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .wl-bar { background: #393b3d; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .wl-login { color: #bdbebe; background: #393b3d; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .wl-login:active { background: #232527; }
+body.dark.app :is(#site, #alert, .pick, #gd-menu, #p3d-modal) #signup, body.dark.app :is(#site, #alert, .pick, #gd-menu, #p3d-modal) #login { background: #393b3d; border: 1px solid #656668; color: #fff; }
+body.dark.app :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .su-head h2 { color: #fff; }
+body.dark.app :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .card input, body.dark.app :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .card select { border: 1px solid #656668; color: #fff; background: #393b3d; }
+body.dark.app :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .card input::placeholder { color: #9a9a9a; }
+body.dark.app :is(#site, #alert, .pick, #gd-menu, #p3d-modal) #signup .su-step .lbl { border: 1px solid #656668; color: #fff; }
+body.dark.app :is(#site, #alert, .pick, #gd-menu, #p3d-modal) #signup .gender button { border: 1px solid #656668; background: #393b3d; }
+body.dark.app :is(#site, #alert, .pick, #gd-menu, #p3d-modal) #signup .gender svg { stroke: #bdbebe; }
+body.dark.app :is(#site, #alert, .pick, #gd-menu, #p3d-modal) #signup .bday select { color: #bdbebe; }
+body.dark.app :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .su-cancel { background: #393b3d; color: #fff; }
+body.dark.app :is(#site, #alert, .pick, #gd-menu, #p3d-modal) #login .swap { color: #bdbebe; }
+body.dark.app :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .fine-phone { color: #fff; }
+body.dark.app :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .su-terms { color: #fff; }
+body.dark.app :is(#site, #alert, .pick, #gd-menu, #p3d-modal) #page-more { background: #232527; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .fr-thumb { background: #232527; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .fr-dot { background: #393b3d; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .fr-carousel { background: #393b3d; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .fr-add-card { border-right: 1px solid #656668; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .fr-card b { color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .fr-presence { color: #bdbebe; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .fr-none { color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .fr-sheet-box { background: #393b3d; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .fr-sheet-head { border-bottom: 1px solid #656668; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .fr-sheet-who b { color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .fr-sheet-who span { color: #bdbebe; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .fr-sheet-actions button { color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .fr-sheet-actions button + button { border-top: 1px solid #656668; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .fr-sheet-actions button:active, body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .fr-sheet-actions button:hover { background: #232527; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .fr-add input { border: 1px solid #656668; background: #393b3d; color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .fr-rows { background: #393b3d; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .fr-row + .fr-row { border-top: 1px solid #656668; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .fr-info b { color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .fr-sub { color: #bdbebe; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .fr-actions .btn:not(.green):not(.blue) { background: #393b3d; border-color: #656668; color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .fr-icon-btn:hover, body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .fr-icon-btn:active { background: #232527; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .fr-sent { color: #bdbebe; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .fr-empty { color: #bdbebe; background: #393b3d; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .fr-msg { color: #bdbebe; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .bc-status { background: #393b3d; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .bc-status b { color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .bc-status span { color: #bdbebe; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .bc-plan { background: #393b3d; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .bc-plan h3 { color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .bc-daily span { color: #bdbebe; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .bc-price { color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .bc-plan .btn:disabled { border-color: #656668; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .bc-table { background: #393b3d; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .bc-table th, body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .bc-table td { border-bottom: 1px solid #656668; color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .bc-table tr:first-child th { color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .gd-badge { background: #393b3d; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .gd-badge b { color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .gd-badge p { color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .gd-rarity { color: #bdbebe; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .gd-badge-add input { border: 1px solid #656668; background: #393b3d; color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .gd-badge-help { color: #bdbebe; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .gd-badge-help code { background: #232527; }
+body.dark.tablet :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .detail-info .by { color: #bdbebe; }
+body.dark.tablet :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .gd-share-row { border-top: 1px solid #656668; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .gd-share-chat { color: #fff; }
+body.dark.tablet :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .gd-tabs { background: #393b3d; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .gd-tabs button { color: #fff; }
+body.dark.tablet :is(#site, #alert, .pick, #gd-menu, #p3d-modal) #gd-about .stats { background: #393b3d; }
+body.dark.tablet :is(#site, #alert, .pick, #gd-menu, #p3d-modal) #page-game h3 { color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .gd-empty { color: #bdbebe; }
+body.dark #notfound { background: #232527; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .nf-card { background: #393b3d; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .nf-text h1 { color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .nf-code { color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .nf-home { background: #393b3d; border: 1px solid #656668 !important; color: #fff !important; }
+body.dark.pc :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .fr-tabs { background: #393b3d; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .fr-tabs button { color: #fff; }
+body.dark.pc :is(#site, #alert, .pick, #gd-menu, #p3d-modal) #page-friends .sec-head h2 { color: #fff; }
+body.dark.pc :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .fr-row { background: #393b3d; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .fr-thumb.full { background: #393b3d; border: 1px solid #656668; }
+
+/* settings.css */
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) #page-settings { color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .st-top > .st-select { border-top: 1px solid #656668; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .st-panel { background: #393b3d; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .st-loading { color: #bdbebe; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .st-label { color: #bdbebe; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .st-help { color: #bdbebe; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .st-q { color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .st-select { background: #393b3d; border-bottom: 1px solid #656668; color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .st-input { border-bottom: 1px solid #656668; color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .st-input::placeholder { color: #9a9a9a; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .st-note { color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .st-info + .st-info { border-top: 1px solid #656668; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .st-info b { color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .st-edit svg { stroke: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .st-bday .st-select + .st-select { border-left: 1px solid #656668; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .st-gender { border-bottom: 1px solid #656668; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .st-gender button { border-left: 1px solid #656668; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .st-gender svg { stroke: #bdbebe; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .st-btn { border: 1px solid #656668; background: #393b3d; color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .st-row + .st-row { border-top: 1px solid #656668; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .st-toggle i { background: #393b3d; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .more-value { color: #bdbebe; }
+body.dark .pick-box { background: #393b3d; }
+body.dark .pick-row { color: #fff; }
+body.dark .pick-row + .pick-row { border-top: 1px solid #656668; }
+body.dark .pick-row:active { background: #232527; }
+body.dark.app :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .rbx-store { background: #232527; }
+body.dark.app :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .rbx-current { background: #393b3d; color: #fff; }
+body.dark.app :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .rbx-hero { background: #232527; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .rbx-logo span { color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .rbx-pitch-app { color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .rbx-row { background: #393b3d; color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .rbx-row:active { background: #232527; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .rbx-price { color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .rbx-group h3 { color: #bdbebe; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .rbx-card { background: #393b3d; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .rbx-buy small { color: #bdbebe; }
+
+/* app-catalog.css */
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .cat-menu-btn { background: #393b3d; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .cat-search { background: #393b3d; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .cat-search input { color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .cat-search input::placeholder { color: #9a9a9a; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .cat-cats button { background: #393b3d; color: #fff; border: 1px solid #656668; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .cat-head { color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .cat-row { background: #393b3d; color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .cat-row:active { background: #232527; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .cat-thumb { border-right: 1px solid #656668; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .cat-empty { color: #bdbebe; }
+
+/* clothing.css */
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .cl-kinds { border: 1px solid #656668; background: #393b3d; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .cl-kinds button { color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .cl-kinds button + button { border-left: 1px solid #656668; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .cl-price { border: 1px solid #656668; background: #393b3d; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .p3d { background: radial-gradient(ellipse at 50% 40%, #393b3d, #232527); }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .p3d-types { border: 1px solid #656668; background: #393b3d; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .p3d-types button { color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .p3d-types button + button { border-left: 1px solid #656668; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .p3d-hint { color: #bdbebe; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .p3d-box { background: #393b3d; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .p3d-head { border-bottom: 1px solid #656668; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .p3d-head b { color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .p3d-head button { color: #bdbebe; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .cl-kind { background: #393b3d; color: #bdbebe; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .cl-reprice label { border: 1px solid #656668; background: #393b3d; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .cl-reprice button { border: 1px solid #656668; background: #393b3d; color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .acc-form { background: #393b3d; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .acc-row > input, body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .acc-form select { border: 1px solid #656668; background: #393b3d; color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .acc-lbl { color: #bdbebe; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .acc-move { border-top: 1px solid #656668; border-bottom: 1px solid #656668; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .acc-slider { color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .acc-slider output { color: #bdbebe; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .acc-item { background: #393b3d; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .acc-item > img { background: #232527; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .acc-item-info b { color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .acc-item-info span { color: #bdbebe; }
+
+/* site-messages.css */
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .admin-form textarea { border: 1px solid #656668; color: #fff; background: #393b3d; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .admin-empty { color: #bdbebe; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .admin-h { color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .admin-form input { border: 1px solid #656668; color: #fff; background: #393b3d; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .admin-ban { background: #393b3d; border: 1px solid #656668; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .admin-ban span { color: #bdbebe; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .admin-ban .btn { background: #393b3d; border-color: #656668; color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .admin-form select { border: 1px solid #656668; background: #393b3d; color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .admin-appeal { background: #393b3d; border: 1px solid #656668; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .aa-head b { color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .aa-head span, body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .aa-note { color: #bdbebe; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .aa-text { color: #fff; }
+body.dark :is(#site, #alert, .pick, #gd-menu, #p3d-modal) .aa-buttons .btn.gray { background: #393b3d; border-color: #656668; color: #fff; }
+
+/* By hand: the tablet profile picture's white corner mask becomes a plain circle */
+body.dark.tablet .hello .headshot { background: transparent; border-radius: 50%; overflow: hidden; }
+body.dark.tablet .hello .headshot::after { display: none; }
+body.dark .cat-menu-btn img { filter: none; }
+body.dark .cat-filter, body.dark .cf-section { background: #232527; color: #fff; }
+body.dark :is(.cf-tabs, .cf-cat, .cf-radio, .cf-actions, .cf-cancel) { background: #393b3d; color: #fff; border-color: #656668; }
+body.dark :is(.cf-pick, .cf-tabs button) { color: #fff; }
+body.dark .cf-expand { filter: invert(1); }
+body.dark .cat-search img { filter: invert(1); }
+body.dark .p3d { background: radial-gradient(ellipse at 50% 40%, #4a4d50, #232527); }
+
+body.dark .rbx-pop-box { background: #232527; }

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Korone Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="game-settings.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<!-- Title bar: Exit, the game's name, save state -->
+<header class="titlebar">
+  <a class="tb-exit" id="exit" href="index.html#/create" aria-label="Exit Studio"><img src="img/studio/GameTool.png" alt=""><span>Studio</span></a>
+  <input class="tb-name" id="place-name" maxlength="50" spellcheck="false" aria-label="Game name">
+  <span class="tb-status" id="status"></span>
+  <!-- Always on screen (the ribbon scrolls off on tablets and phones) -->
+  <button class="tb-btn" data-cmd="settings" title="Game Settings">Game Settings</button>
+  <button class="tb-btn blue" data-cmd="publish" title="Publish to Korone">Publish</button>
+</header>
+
+<!-- HOME ribbon -->
+<nav class="ribbon" id="ribbon">
+  <div class="rgroup">
+    <div class="rbtns">
+      <button class="rbtn big" data-cmd="paste" title="Paste (Ctrl+V)"><svg viewBox="0 0 32 32"><rect x="7" y="5" width="18" height="23" rx="2" class="f2"/><rect x="11" y="3" width="10" height="5" rx="1" class="f1"/><rect x="13" y="12" width="14" height="16" rx="1" class="f3"/></svg><span>Paste</span></button>
+      <div class="rcol">
+        <button class="rbtn small" data-cmd="copy" title="Copy (Ctrl+C)"><svg viewBox="0 0 16 16"><rect x="2" y="2" width="8" height="9" class="s"/><rect x="6" y="5" width="8" height="9" class="s f3"/></svg><span>Copy</span></button>
+        <button class="rbtn small" data-cmd="duplicate" title="Duplicate (Ctrl+D)"><svg viewBox="0 0 16 16"><rect x="2" y="5" width="8" height="9" class="s f3"/><rect x="6" y="2" width="8" height="9" class="s f3"/></svg><span>Duplicate</span></button>
+        <button class="rbtn small" data-cmd="delete" title="Delete (Del)"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13" class="x"/></svg><span>Delete</span></button>
+      </div>
+      <div class="rcol">
+        <button class="rbtn small" data-cmd="undo" title="Undo (Ctrl+Z)"><svg viewBox="0 0 16 16"><path d="M5 3L2 6l3 3M2 6h7a4 4 0 0 1 0 8H6" class="s"/></svg><span>Undo</span></button>
+        <button class="rbtn small" data-cmd="redo" title="Redo (Ctrl+Y)"><svg viewBox="0 0 16 16"><path d="M11 3l3 3-3 3M14 6H7a4 4 0 0 0 0 8h3" class="s"/></svg><span>Redo</span></button>
+        <button class="rbtn small" data-cmd="anchor" title="Anchored parts stay put; unanchored parts fall"><svg viewBox="0 0 16 16"><circle cx="8" cy="3.5" r="1.8" class="s"/><path d="M8 5.3V14M4.5 8h7M2.5 10.5A5.5 5.5 0 0 0 13.5 10.5" class="s"/></svg><span>Anchor</span></button>
+      </div>
+      <div class="rcol">
+        <button class="rbtn small" data-cmd="group" title="Group into a Model (Ctrl+G)"><svg viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="13" height="13" class="s dash"/><rect x="4" y="4" width="4" height="4" class="s f3"/><rect x="8" y="8" width="4" height="4" class="s f3"/></svg><span>Group</span></button>
+        <button class="rbtn small" data-cmd="ungroup" title="Ungroup (Ctrl+U)"><svg viewBox="0 0 16 16"><rect x="2" y="2" width="5" height="5" class="s f3"/><rect x="9" y="9" width="5" height="5" class="s f3"/></svg><span>Ungroup</span></button>
+      </div>
+    </div>
+    <label>Clipboard</label>
+  </div>
+
+  <div class="rgroup">
+    <div class="rbtns">
+      <button class="rbtn big tool" data-tool="select" title="Select (Ctrl+1)"><svg viewBox="0 0 32 32"><path d="M9 4l15 13-7 1 4 8-3 1.5-4-8-5 5z" class="cursor"/></svg><span>Select</span></button>
+      <button class="rbtn big tool" data-tool="move" title="Move (Ctrl+2)"><svg viewBox="0 0 32 32"><path d="M16 3l4 5h-3v6h6v-3l5 5-5 5v-3h-6v6h3l-4 5-4-5h3v-6H9v3l-5-5 5-5v3h6V8h-3z" class="mv"/></svg><span>Move</span></button>
+      <button class="rbtn big tool" data-tool="scale" title="Scale (Ctrl+3)"><svg viewBox="0 0 32 32"><rect x="6" y="10" width="20" height="14" class="s3"/><circle cx="16" cy="6" r="3" class="ball"/><circle cx="29" cy="17" r="3" class="ball"/><circle cx="3" cy="17" r="3" class="ball"/></svg><span>Scale</span></button>
+    </div>
+    <label>Tools</label>
+  </div>
+
+  <div class="rgroup">
+    <div class="rbtns">
+      <div class="rsplit">
+        <button class="rbtn big" data-cmd="part" title="Insert a Part"><svg viewBox="0 0 32 32"><path d="M4 12l12-5 12 5v11l-12 5-12-5z" class="cube"/><path d="M4 12l12 5 12-5M16 17v11" class="edge"/></svg><span>Part</span></button>
+        <button class="rdrop" data-menu="part-menu" aria-label="Part types"><svg viewBox="0 0 10 6"><path d="M1 1l4 4 4-4"/></svg></button>
+      </div>
+      <button class="rbtn big" data-cmd="spawn" title="Insert a SpawnLocation"><svg viewBox="0 0 32 32"><path d="M3 20l13-6 13 6-13 6z" class="spawn"/><circle cx="16" cy="20" r="3.5" class="spawnc"/></svg><span>Spawn</span></button>
+      <button class="rbtn big" data-cmd="script" title="Insert a Script into the selection (or ServerScriptService)"><svg viewBox="0 0 32 32"><path d="M7 4h13l6 6v18H7z" class="page"/><path d="M20 4v6h6" class="edge"/><path d="M11 15h11M11 19h8M11 23h10" class="lines"/></svg><span>Script</span></button>
+      <div class="rsplit">
+        <button class="rbtn big" data-menu-main="object-menu" title="Insert Object"><svg viewBox="0 0 32 32"><rect x="5" y="5" width="22" height="22" rx="2" class="page"/><path d="M16 10v12M10 16h12" class="plus"/></svg><span>Object</span></button>
+        <button class="rdrop" data-menu="object-menu" aria-label="Insert Object"><svg viewBox="0 0 10 6"><path d="M1 1l4 4 4-4"/></svg></button>
+      </div>
+      <button class="rbtn big" data-cmd="import" title="Import a Korone model or place (.rbxm, .rbxmx, .rbxl)"><svg viewBox="0 0 32 32"><path d="M6 20v7h20v-7" class="edge"/><path d="M16 4v16M10 14l6 6 6-6" class="up"/></svg><span>Import</span></button>
+    </div>
+    <label>Insert</label>
+  </div>
+
+  <div class="rgroup">
+    <div class="rbtns">
+      <div class="rsplit">
+        <button class="rbtn big" data-cmd="color" title="Color the selection"><span class="swatch-big" id="color-now"></span><span>Color</span></button>
+        <button class="rdrop" data-menu="color-menu" aria-label="Colors"><svg viewBox="0 0 10 6"><path d="M1 1l4 4 4-4"/></svg></button>
+      </div>
+      <div class="rsplit">
+        <button class="rbtn big" data-cmd="material" title="Set the selection's material"><span class="mat-big" id="mat-now"></span><span>Material</span></button>
+        <button class="rdrop" data-menu="mat-menu" aria-label="Materials"><svg viewBox="0 0 10 6"><path d="M1 1l4 4 4-4"/></svg></button>
+      </div>
+    </div>
+    <label>Edit</label>
+  </div>
+
+  <div class="rgroup">
+    <div class="rbtns">
+      <div class="rcol snap">
+        <label class="rfield"><span>Move</span><input id="snap-move" type="number" min="0" step=".1" value="1"><span>studs</span></label>
+        <label class="rfield"><span>Size</span><input id="snap-size" type="number" min="0" step=".1" value="1"><span>studs</span></label>
+      </div>
+    </div>
+    <label>Snap to Grid</label>
+  </div>
+
+  <div class="rgroup">
+    <div class="rbtns">
+      <button class="rbtn big" data-cmd="play" title="Play (F5)"><img src="img/studio/play.png" alt=""><span>Play</span></button>
+    </div>
+    <label>Test</label>
+  </div>
+
+  <div class="rgroup">
+    <div class="rbtns">
+      <div class="rcol">
+        <button class="rbtn small toggle" data-panel="explorer"><svg viewBox="0 0 16 16"><path d="M2 3h5M5 8h9M5 13h9M3 4v9h2M3 8h2" class="s"/></svg><span>Explorer</span></button>
+        <button class="rbtn small toggle" data-panel="properties"><svg viewBox="0 0 16 16"><path d="M2 3h12M2 8h12M2 13h12M7 2v12" class="s"/></svg><span>Properties</span></button>
+      </div>
+    </div>
+    <label>Show</label>
+  </div>
+
+  <div class="rgroup">
+    <div class="rbtns">
+      <button class="rbtn big" data-cmd="settings" title="Game Settings: access, price, icon, thumbnails"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="5" class="edge"/><path d="M16 4v4M16 24v4M4 16h4M24 16h4M7.5 7.5l2.8 2.8M21.7 21.7l2.8 2.8M7.5 24.5l2.8-2.8M21.7 10.3l2.8-2.8" class="edge"/></svg><span>Game Settings</span></button>
+      <button class="rbtn big" data-cmd="publish" title="Publish to Korone"><svg viewBox="0 0 32 32"><path d="M9 24a6 6 0 0 1-.6-12A8 8 0 0 1 24 10.5 6.8 6.8 0 0 1 23.5 24z" class="cloud"/><path d="M16 23v-9M12 17.5l4-4 4 4" class="up"/></svg><span>Publish</span></button>
+    </div>
+    <label>Publish</label>
+  </div>
+</nav>
+
+<div class="menu" id="part-menu" hidden>
+  <button data-shape="box"><svg viewBox="0 0 20 20"><path d="M2 7l8-4 8 4v7l-8 4-8-4z" class="cube"/></svg>Block</button>
+  <button data-shape="ball"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" class="cube"/></svg>Sphere</button>
+  <button data-shape="cyl"><svg viewBox="0 0 20 20"><path d="M3 5v10c0 3 14 3 14 0V5" class="cube"/><ellipse cx="10" cy="5" rx="7" ry="2.5" class="cube"/></svg>Cylinder</button>
+</div>
+<div class="menu colors" id="color-menu" hidden></div>
+<div class="menu" id="object-menu" hidden></div>
+<input type="file" id="import-file" accept=".rbxm,.rbxmx,.rbxl,.rbxlx,.xml,.txt" multiple hidden>
+<div class="menu" id="mat-menu" hidden></div>
+
+<main class="workspace">
+  <div class="center">
+    <!-- The place's 3D view, plus a tab per open script -->
+    <div class="doc-tabs" id="doc-tabs"></div>
+    <div class="viewport" id="viewport">
+      <canvas id="view"></canvas>
+      <!-- Touch: fly the camera (left stick: move, right: up / down) -->
+      <div class="fly" id="fly">
+        <div class="fly-stick" id="fly-stick"><div class="fly-knob" id="fly-knob"></div></div>
+        <div class="fly-ud"><button id="fly-up" aria-label="Fly up">▲</button><button id="fly-down" aria-label="Fly down">▼</button></div>
+      </div>
+      <div class="toast" id="toast" hidden></div>
+      <div class="vp-msg" id="vp-msg">Loading...</div>
+    </div>
+    <div class="editor" id="editor" hidden>
+      <div class="ed-body">
+        <div class="ed-gutter" id="ed-gutter"></div>
+        <div class="ed-code">
+          <pre class="ed-hl" id="ed-hl" aria-hidden="true"></pre>
+          <textarea id="ed-text" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea>
+        </div>
+      </div>
+      <div class="ed-status" id="ed-status"></div>
+    </div>
+  </div>
+  <aside class="panels" id="panels">
+    <section class="panel" id="explorer">
+      <h3>Explorer<button class="p-close" data-panel="explorer" aria-label="Close">×</button></h3>
+      <div class="tree" id="tree"></div>
+    </section>
+    <section class="panel" id="properties">
+      <h3>Properties<span class="p-sub" id="prop-sub"></span><button class="p-close" data-panel="properties" aria-label="Close">×</button></h3>
+      <div class="props" id="props"></div>
+    </section>
+  </aside>
+</main>
+
+<!-- Publish to Korone -->
+<div class="modal" id="publish" hidden>
+  <form class="dialog" id="publish-form">
+    <h2>Publish to Korone</h2>
+    <label>Name<input id="pub-name" maxlength="50" required spellcheck="false"></label>
+    <label>Description<textarea id="pub-desc" maxlength="1000" rows="4"></textarea></label>
+    <p class="pub-msg" id="pub-msg"></p>
+    <div class="d-buttons">
+      <button type="button" class="dbtn" id="pub-cancel">Cancel</button>
+      <button type="submit" class="dbtn blue" id="pub-go">Publish</button>
+    </div>
+  </form>
+</div>
+
+<script type="module" src="js/studio.js"></script>
+</body>
+</html>
