@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Korone 2018</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+} }
+</script>
+<link rel="stylesheet" href="notify.css">
+<link rel="stylesheet" href="error-prompt.css">
+<link rel="stylesheet" href="cursor.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="bubbles"></div>
+<div id="hurt-overlay" hidden></div>
+
+<div id="topbar">
+  <button id="btn-menu" class="tb-btn" aria-label="Menu"><img src="img/ui/menu-btn.png" alt=""></button>
+  <button id="btn-chat" class="tb-btn" aria-label="Chat"><img src="img/ui/chat.png" alt=""></button>
+  <button id="btn-view" class="tb-btn" aria-label="View chat"><img src="img/ui/chat-view.png" alt=""></button>
+  <button id="btn-bag" class="tb-btn" aria-label="Backpack"><img src="img/ui/bag.png" alt=""></button>
+  <button id="btn-rec" class="tb-btn" aria-label="Stop recording" hidden><i></i></button>
+  <!-- Topbar NameHealthContainer: name, account type, and a thin health bar under them (only when hurt);
+       tap it to show / hide the player list -->
+  <button id="tb-user" aria-label="Player list"><div id="tb-name">Player1</div><img id="tb-acct" src="img/ui/acct-13plus.png" alt="Account: 13+"><div id="tb-health" hidden><div></div></div></button>
+</div>
+
+<div id="playerlist"></div>
+
+<div id="chat">
+  <div id="chat-log"></div>
+  <div id="chat-bar"><input id="chat-input" maxlength="200" autocomplete="off" spellcheck="false"></div>
+</div>
+
+<div id="hotbar"></div>
+
+<!-- BackpackScript: the inventory sits right on top of the hotbar, as wide as it, with the search box in its corner -->
+<div id="inventory" hidden>
+  <input class="inv-search" placeholder="Search" autocomplete="off" spellcheck="false">
+  <div class="inv-list" id="inv-list"></div>
+</div>
+
+<div id="touch-ui">
+  <div id="stick"><div id="stick-knob"></div></div>
+  <button id="jump-btn" aria-label="Jump"></button>
+</div>
+
+<div id="menu" hidden>
+  <div class="menu-inner">
+    <div class="tabs">
+      <button data-tab="players" class="active"><img class="tab-ic" src="img/ui/settings/tab-players.png" alt=""><span>Players</span></button>
+      <button data-tab="settings"><img class="tab-ic" src="img/ui/settings/tab-settings.png" alt=""><span>Settings</span></button>
+      <button data-tab="report"><img class="tab-ic" src="img/ui/settings/tab-report.png" alt=""><span>Report</span></button>
+      <button data-tab="help"><img class="tab-ic" src="img/ui/settings/tab-help.png" alt=""><span>Help</span></button>
+      <button data-tab="record"><img class="tab-ic" src="img/ui/settings/tab-record.png" alt=""><span>Record</span></button>
+    </div>
+    <div class="page" id="page-players"></div>
+    <div class="page" id="page-settings" hidden></div>
+    <div class="page" id="page-report" hidden></div>
+    <div class="page" id="page-help" hidden></div>
+    <div class="page" id="page-record" hidden></div>
+    <div class="menu-buttons">
+      <button id="m-reset"><img class="key" src="img/ui/menu/reset.png" alt="R"><span>Reset Character</span></button>
+      <button id="m-leave"><img class="key" src="img/ui/menu/leave.png" alt="L"><span>Leave Game</span></button>
+      <button id="m-resume"><img class="key" src="img/ui/menu/escape.png" alt="ESC"><span>Resume Game</span></button>
+    </div>
+  </div>
+  <div id="menu-version" hidden></div>
+  <div class="confirm" id="confirm" hidden>
+    <img class="confirm-img" alt="" hidden>
+    <div class="confirm-title"></div>
+    <div class="confirm-buttons"></div>
+  </div>
+</div>
+
+<div id="perfstats" hidden></div>
+<div id="mouselock" hidden></div>
+<div id="toast" hidden></div>
+
+<section id="webapk-offer" hidden role="dialog" aria-modal="true" aria-labelledby="webapk-title">
+  <div class="webapk-card">
+    <img src="img/korone-icon.png" alt="" class="webapk-icon">
+    <h2 id="webapk-title">Download Web APK?</h2>
+    <p id="webapk-note">Install the web app on this device for a full-screen experience.</p>
+    <div class="webapk-actions">
+      <button type="button" class="webapk-install" id="webapk-install">Install App</button>
+      <button type="button" class="webapk-later" id="webapk-later">Maybe later</button>
+    </div>
+    <a class="webapk-options" href="/#/download" target="_top">All download options</a>
+  </div>
+</section>
+
+<div id="rbx-message" hidden></div>
+<div id="rbx-hint" hidden></div>
+<section id="output" hidden>
+  <header>Output<button id="output-clear">Clear</button><button id="output-close">Hide</button></header>
+  <div id="output-log"></div>
+</section>
+
+<div id="loading">
+  <button id="ld-close" aria-label="Leave game" disabled><img src="img/ui/cancel.png" alt=""></button>
+  <div class="ld-info">
+    <img class="ld-icon" alt="">
+    <div class="ld-title"></div>
+    <div class="ld-by"></div>
+  </div>
+  <img class="ld-spinner" src="img/ui/logo-spin.png" alt="">
+  <div class="ld-error" hidden></div>
+</div>
+
+<!-- Multiplayer: websim's WebsimSocket.joinRoom() (js/net.js) -->
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

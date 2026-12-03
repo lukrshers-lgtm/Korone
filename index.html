@@ -1,0 +1,1149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Korone 2018</title>
+<link rel="icon" href="img/app-icon.png">
+<link rel="apple-touch-icon" href="img/app-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#00a2ff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="downloads.css">
+<link rel="stylesheet" href="pay.css">
+<link rel="stylesheet" href="builders-club.css">
+<link rel="stylesheet" href="giftcards.css">
+<link rel="stylesheet" href="shell.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+} }
+</script>
+<link rel="stylesheet" href="notify.css">
+<link rel="stylesheet" href="site-messages.css">
+<link rel="stylesheet" href="settings.css">
+<link rel="stylesheet" href="app-catalog.css">
+<link rel="stylesheet" href="pc-site.css">
+<link rel="stylesheet" href="pc-landing.css">
+<link rel="stylesheet" href="winter.css">
+
+<link rel="stylesheet" href="clothing.css">
+<link rel="stylesheet" href="promo.css">
+<link rel="stylesheet" href="star.css">
+<link rel="stylesheet" href="groups.css">
+<link rel="stylesheet" href="ads.css">
+<link rel="stylesheet" href="devex.css">
+<link rel="stylesheet" href="game-settings.css">
+<link rel="stylesheet" href="profile.css">
+<link rel="stylesheet" href="ref-2018.css">
+<link rel="stylesheet" href="chat.css">
+<link rel="stylesheet" href="support.css">
+<link rel="stylesheet" href="report.css">
+<link rel="stylesheet" href="catalog-item.css">
+<link rel="stylesheet" href="theme-dark.css">
+<link rel="stylesheet" href="pc-kinds.css">
+<link rel="stylesheet" href="private-servers.css">
+<link rel="stylesheet" href="cursor.css">
+</head>
+<body>
+
+<!-- ---------- Roblox Support: the help article and Contact Us (support.js) ---------- -->
+<section id="support" hidden></section>
+
+<!-- ---------- 404: links to pages this site doesn't have ---------- -->
+<section id="notfound" hidden>
+  <div class="nf-card">
+    <div class="nf-text">
+      <h1>Page cannot be found or no longer exists</h1>
+      <p class="nf-code">404 &nbsp;|&nbsp; Page Not found</p>
+      <div class="nf-buttons">
+        <button class="btn green" type="button" id="nf-back">Back</button>
+        <a class="btn nf-home" data-href="#/">Home</a>
+      </div>
+    </div>
+    <img class="nf-art" src="img/404.png" alt="">
+  </div>
+</section>
+
+<section id="downloads" hidden aria-labelledby="downloads-title">
+  <header class="downloads-head"><a id="downloads-back" data-href="#/" class="downloads-back">‹ Back</a><img src="img/korone-icon.png" alt="Korone"></header>
+  <main class="downloads-main">
+    <h1 id="downloads-title">Downloads</h1>
+    <div class="downloads-grid">
+      <article class="download-card android-download">
+        <div class="download-platform-icon">A</div>
+        <h2>Android</h2>
+        <p>Install on Android phones and tablets. The app adapts to either screen.</p>
+        <button type="button" class="btn blue" data-pwa-install hidden>Install Android App</button>
+        <p class="download-help" id="download-install-help">Open this page in Android Chrome, tap the three-dot menu, then choose <b>Install app</b> or <b>Add to Home screen</b>. This installs the web app, not a separate APK file.</p>
+      </article>
+      <article class="download-card windows-download">
+        <div class="download-platform-icon windows-icon">▦</div>
+        <h2>Windows</h2>
+        <p>Coming soon</p>
+      </article>
+    </div>
+  </main>
+</section>
+
+<!-- ---------- Banned: Not Approved ---------- -->
+<section id="banned" hidden>
+  <!-- Not Approved: "Banned for N Days" (with when it ends) or "Account Deleted" -->
+  <div class="ban-card" id="ban-notice">
+    <h1 id="ban-title">Banned</h1>
+    <div class="ban-body">
+      <p>Our content monitors have determined that your behavior at Korone has been in violation of our Terms of Service.<span class="ban-timed"> We will terminate your account if you do not abide by the rules.</span></p>
+      <p>Reviewed: <b id="ban-date"></b></p>
+      <p>Moderator Note: <b id="ban-note"></b></p>
+      <p class="ban-timed">Please abide by the Korone Community Guidelines so that Korone can be fun for users of all ages.</p>
+      <p id="ban-until"></p>
+      <p>If you wish to appeal, please send an email to <a class="ban-mail" data-href="#/appeal">appeals@roblox.com</a>.</p>
+      <div class="ban-actions"><button type="button" id="ban-logout">Logout</button></div>
+    </div>
+  </div>
+  <!-- Appeal: what opening the appeals email does here -->
+  <form class="ban-card" id="ban-appeal" hidden>
+    <h1>Appeal</h1>
+    <div class="ban-body">
+      <p>To: <b>appeals@roblox.com</b></p>
+      <p>Moderator Note: <b id="appeal-note"></b></p>
+      <textarea id="appeal-text" maxlength="1000" rows="6" placeholder="Tell us why your account should be re-activated."></textarea>
+      <p class="appeal-msg" id="appeal-msg"></p>
+      <div class="ban-actions"><button type="button" data-href="#/">Back</button><button type="submit" id="appeal-send">Send</button></div>
+    </div>
+  </form>
+</section>
+
+<!-- ---------- Logged out: sign up / log in ---------- -->
+<section id="landing" hidden>
+  <!-- PC website (2018 roblox.com, logged out): the top bar with Play / About / Platforms and the login,
+       then the coaster with the sign up card, What is Roblox?, three games, and Roblox on your device -->
+  <div class="pcl" id="pcl">
+    <header class="pcl-bar">
+      <div class="pcl-bar-in">
+        <a class="pcl-mark" data-pcl="play" aria-label="Korone"><img src="img/korone-icon.png" alt=""></a>
+        <nav class="pcl-nav"><a data-pcl="play" class="on">Play</a><a data-pcl="about">About</a><a data-pcl="platforms">Platforms</a></nav>
+        <form class="pcl-login" id="pcl-login" novalidate>
+          <input id="pcl-user" placeholder="Username" autocomplete="username" spellcheck="false" autocapitalize="off">
+          <input id="pcl-pass" type="password" placeholder="Password" autocomplete="current-password">
+          <button class="pcl-go" type="submit">Log In</button>
+          <a class="pcl-forgot" data-href="#/404">Forgot Username/Password?</a>
+          <p class="pcl-err" id="pcl-err"></p>
+        </form>
+      </div>
+    </header>
+    <section class="pcl-hero" id="pcl-play">
+      <div class="pcl-winter" aria-hidden="true">
+        <svg class="pcl-snow-track" viewBox="0 0 1364 766" preserveAspectRatio="xMidYMid slice">
+          <path d="M-18 482 C105 416 239 320 344 305 C432 292 495 416 553 514 C615 569 704 535 792 498 C972 422 1120 466 1382 407"/>
+          <path d="M-22 506 C134 445 252 356 346 337 C426 327 482 443 541 533"/>
+        </svg>
+        <div class="pcl-snowman">
+          <i class="snow-hat"></i><i class="snow-head"></i><i class="snow-body"></i>
+          <i class="snow-eye eye-left"></i><i class="snow-eye eye-right"></i><i class="snow-nose"></i>
+          <i class="snow-scarf"></i><i class="snow-button button-one"></i><i class="snow-button button-two"></i>
+          <i class="snow-arm arm-left"></i><i class="snow-arm arm-right"></i>
+        </div>
+      </div>
+      <div class="pcl-brand"><span class="pcl-santa-hat" aria-hidden="true"></span><img src="img/korone-wordmark.png" alt="Korone"></div>
+      <div class="pcl-card" id="pcl-card"></div>
+    </section>
+    <section class="pcl-about" id="pcl-about">
+      <img class="pcl-knight" src="img/pcland/knight.jpg" alt="">
+      <div class="pcl-what">
+        <h2>WHAT IS KORONE?</h2>
+        <p>Korone is the best place to Imagine with Friends. With the largest user-generated online gaming platform, and over 15 million games created by users, Korone is the #1 gaming site for kids and teens (comScore). Every day, virtual explorers come to Korone to create adventures, play games, role play, and learn with their friends in a family-friendly, immersive, 3D environment.</p>
+      </div>
+    </section>
+    <div class="pcl-games"><img src="img/pcland/game1.jpg" alt=""><img src="img/pcland/game2.jpg" alt=""><img src="img/pcland/game3.jpg" alt=""></div>
+    <section class="pcl-platforms" id="pcl-platforms">
+      <div class="pcl-dev-head">
+        <h2>KORONE ON YOUR DEVICE</h2>
+        <p>You can access Korone on PC, Mac, iOS, Android, Amazon Devices, and Xbox One. Korone adventures are accessible from any device, so players can imagine with their friends regardless of where they are.</p>
+      </div>
+      <img class="pcl-devices" src="img/pcland/devices.png" alt="">
+      <div class="pcl-badges">
+        <a class="pcl-appstore" data-href="#/404"><small>Download on the</small>App Store</a>
+        <a data-href="#/404"><img src="img/pcland/googleplay.png" alt="Get it on Google Play"></a>
+        <a data-href="#/404"><img src="img/pcland/amazon.png" alt="Available at Amazon"></a>
+        <a data-href="#/404"><img src="img/pcland/windows10.png" alt="Get it on Windows 10"></a>
+        <a data-href="#/404"><img src="img/pcland/xbox.png" alt="Xbox One"></a>
+      </div>
+    </section>
+    <footer class="pcl-foot">
+      <nav><a data-href="#/404">About Us</a><a data-href="#/404">Jobs</a><a data-href="#/404">Blog</a><a data-href="#/404">Parents</a><a data-href="#/support">Help</a><a data-href="#/404">Terms</a><a data-href="#/404" class="on">Privacy</a></nav>
+      <p>&copy;2018 Korone Corporation. Korone, the Korone logo, Robux, Bloxy, and Powering Imagination are among our registered and unregistered trademarks in the U.S. and other countries.</p>
+    </footer>
+  </div>
+  <header class="land-top">
+    <img class="logo korone-icon" src="img/korone-icon.png" alt="Korone">
+    <a data-href="#/login" class="land-link" data-show="signup">Log In</a>
+    <a data-href="#/signup" class="land-link" data-show="login">Sign Up</a>
+  </header>
+
+  <div class="land-body">
+    <img class="presignup" id="presignup" alt="">
+    <img class="tagline" src="img/korone-icon.png" alt="Korone">
+
+    <!-- App welcome: the presignup chat art above Sign Up / Log In (phone: the logo over Login / Sign Up) -->
+    <div class="land-actions">
+      <a data-href="#/signup" class="btn green land-signup">Sign Up</a>
+      <a data-href="#/login" class="btn land-login">Log In</a>
+    </div>
+    <!-- Phone welcome: the legal links along the bottom, and the info button (platform switch) -->
+    <p class="land-legal"><a data-href="#/404">Terms of Service</a> - <a data-href="#/404">Licensing Agreement</a> - <a data-href="#/404">Privacy Policy</a></p>
+    <button type="button" class="land-info" id="land-info" aria-label="Info">i</button>
+    <!-- App "i": the About screen (logo, trademark line, Terms of Use - Privacy Policy, the site address, this device) -->
+    <div class="land-about" id="land-about" hidden>
+      <img class="la-logo" src="img/korone-icon.png" alt="Korone">
+      <p class="la-tm">TM &amp; &copy; 2006&ndash;2018 KORONE, 'Korone', the Korone logo, and 'Powering Imagination' are among our registered and unregistered trademarks in the U.S. and other countries.</p>
+      <p class="la-links"><a data-href="#/404">Terms of Use</a> - <a data-href="#/404">Privacy Policy</a></p>
+      <p class="la-url" id="la-url"></p>
+      <div class="la-switches"><button class="switch-platform land-switch"></button><button class="switch-platform land-switch"></button><button class="switch-platform land-switch"></button></div>
+      <p class="la-ua" id="la-ua"></p>
+    </div>
+
+    <!-- App welcome (2018 app): a carousel of three slides, its dots, then Login / Sign up along the bottom -->
+    <div class="welcome" id="welcome">
+      <div class="wl-track" id="wl-track">
+        <div class="wl-slide"><img src="img/welcome/games.jpg" alt=""><h2>Millions of User-Generated Games</h2><p>Hang out with your friends and millions of other virtual explorers in a wide variety of social games.</p></div>
+        <div class="wl-slide"><img src="img/welcome/chat.jpg" alt=""><h2>Chat With Friends</h2><p>Make new friends and play together anywhere, anytime.</p></div>
+        <div class="wl-slide"><img src="img/welcome/avatar.jpg" alt=""><h2>Create Your Avatar</h2><p>Customize your avatar to match your unique style.</p></div>
+      </div>
+      <div class="wl-dots" id="wl-dots"><i class="on"></i><i></i><i></i></div>
+    </div>
+    <div class="wl-bar"><a data-href="#/login" class="wl-login">Login</a><a data-href="#/signup" class="wl-signup">Sign up</a><button type="button" id="pwa-install" data-pwa-install hidden>Install App</button></div>
+
+    <!-- Sign up. PC: the website card. Tablet: RBSignUpSinglePasswordViewController, one page in a form sheet.
+         Phone: RBSignUpViewController, a white card: username, password, confirm, gender and birthday rows. -->
+    <form id="signup" class="card" novalidate hidden>
+      <!-- App: native nav bar (closeController: / backButton) -->
+      <div class="sheet-bar">
+        <button type="button" class="sheet-back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <h2 class="sheet-title">Sign Up</h2>
+        <button type="button" class="sheet-cancel">Cancel</button>
+      </div>
+      <h1 class="card-title">Sign up and start having fun!</h1>
+      <div class="su-head"><h2>SIGNUP</h2><a data-href="#/login">LOGIN</a></div>
+      <div class="su-step" data-step="1">
+        <label class="lbl">Birthday</label>
+        <div class="bday">
+          <select id="su-month" aria-label="Month"><option value="">Month</option></select>
+          <select id="su-day" aria-label="Day"><option value="">Day</option></select>
+          <select id="su-year" aria-label="Year"><option value="">Year</option></select>
+        </div>
+        <div class="hint" data-for="birthday"></div>
+      </div>
+
+      <div class="su-step" data-step="2">
+        <label class="lbl" for="su-user">Username</label>
+        <input id="su-user" autocomplete="username" maxlength="20" placeholder="Don't use your real name" spellcheck="false" autocapitalize="off">
+        <div class="hint" data-for="username"></div>
+        <!-- RBValidTextFieldWithSuggestions: free names to pick when yours is taken -->
+        <div class="su-suggest" id="su-suggest" hidden></div>
+
+        <label class="lbl" for="su-pass">Password</label>
+        <!-- RBValidTextFieldForVisiblePassword -->
+        <div class="pw"><input id="su-pass" type="password" autocomplete="new-password" placeholder="At least 8 characters"><button type="button" class="pw-eye" aria-label="Show password"><svg viewBox="0 0 24 24"><path class="eye-open" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle class="eye-open" cx="12" cy="12" r="3"/><path class="eye-shut" d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6C3.6 8.4 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div>
+        <div class="hint" data-for="password"></div>
+        <!-- Phone: verify -->
+        <div class="su-verify"><div class="pw"><input id="su-verify" type="password" autocomplete="new-password" placeholder="Confirm password"><button type="button" class="pw-eye" aria-label="Show password"><svg viewBox="0 0 24 24"><path class="eye-open" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle class="eye-open" cx="12" cy="12" r="3"/><path class="eye-shut" d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6C3.6 8.4 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div>
+        <div class="hint" data-for="verify"></div></div>
+      </div>
+
+      <div class="su-step" data-step="3">
+        <label class="lbl">Gender <span class="opt">(optional)</span></label>
+        <div class="gender">
+          <button type="button" data-g="2" aria-label="Female">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><path d="M12 9c-2.2 0-3.4 1.3-4 3.4L6.5 17h3l.5 5h4l.5-5h3L16 12.4C15.4 10.3 14.2 9 12 9z"/></svg>
+          </button>
+          <button type="button" data-g="1" aria-label="Male">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><path d="M8 9h8a1.5 1.5 0 0 1 1.5 1.5V16h-2v6h-7v-6h-2v-5.5A1.5 1.5 0 0 1 8 9z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- finePrint (SignUpDisclamer.html) -->
+      <p class="fine fine-web">By clicking Sign Up, you are agreeing to the <a data-href="#/404">Terms of Use</a> including the arbitration clause and you are acknowledging the <a data-href="#/404">Privacy Policy</a></p>
+      <!-- App: agree to the terms by ticking the box -->
+      <label class="su-terms"><input type="checkbox" id="su-terms"><span>By <span class="web-only">clicking Sign Up</span><span class="phone-only">tapping here</span>, you are agreeing to the <a data-href="#/404">Terms of Use</a> and <a data-href="#/404">Privacy Policy</a></span></label>
+      <div class="hint form-err"></div>
+      <div class="su-buttons">
+        <a data-href="#/" class="btn su-cancel">Cancel</a>
+        <button class="btn green su-submit" type="submit"><span class="su-label">Sign Up</span><span class="spinner" aria-hidden="true"></span></button>
+      </div>
+      <p class="swap su-have">Have an account? <a data-href="#/login">Log In</a></p>
+      <p class="fine fine-phone">By tapping 'Sign up' above, you are agreeing to our <a data-href="#/404">Terms of Service</a>, <a data-href="#/404">Licensing Agreement</a>, and <a data-href="#/404">Privacy Policy</a>.</p>
+    </form>
+
+    <form id="login" class="card" novalidate hidden>
+      <!-- App: native nav bar (closeController: / backButton) -->
+      <div class="sheet-bar">
+        <button type="button" class="sheet-back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <h2 class="sheet-title">Log In</h2>
+        <button type="button" class="sheet-cancel">Cancel</button>
+      </div>
+      <h1 class="card-title">Login to Korone</h1>
+      <div class="su-head"><h2>LOGIN</h2></div>
+      <input id="li-user" autocomplete="username" placeholder="Username" spellcheck="false" autocapitalize="off">
+      <div class="pw"><input id="li-pass" type="password" autocomplete="current-password" placeholder="Password"><button type="button" class="pw-eye" aria-label="Show password"><svg viewBox="0 0 24 24"><path class="eye-open" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle class="eye-open" cx="12" cy="12" r="3"/><path class="eye-shut" d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6C3.6 8.4 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div>
+      <div class="hint form-err"></div>
+      <div class="su-buttons">
+        <a data-href="#/" class="btn su-cancel">Cancel</a>
+        <button class="btn blue" type="submit"><span class="web-only">Log In</span><span class="phone-only">Login</span></button>
+      </div>
+      <p class="swap"><span class="web-only">Don't have an account?</span><span class="phone-only">Not a member?</span> <a data-href="#/signup"><span class="web-only">Sign Up</span><span class="phone-only">Sign up</span></a></p>
+      <a class="li-forgot" data-href="#/404">Forgot password or username?</a>
+    </form>
+  </div>
+  <div class="land-switches"><button class="switch-platform land-switch"></button><button class="switch-platform land-switch"></button><button class="switch-platform land-switch"></button></div>
+</section>
+
+<!-- ---------- Logged in ---------- -->
+<section id="site" hidden>
+  <!-- Microsoft Store App: the Windows title bar -->
+  <div class="win-bar" aria-hidden="true"><span>KORONE</span><i>&#8212;</i><i>&#9744;</i><i>&#10005;</i></div>
+  <header class="nav">
+    <!-- 2018 website top bar: menu, logo, Games / Catalog / Create / Robux, search, "name: 13+", messages, Robux, settings -->
+    <button type="button" class="nav-menu-btn" id="nav-menu-btn" aria-label="Menu"><i></i><i></i><i></i></button>
+    <a data-href="#/home" class="nav-logo" aria-label="Home"><img src="img/korone-icon.png" alt=""></a>
+    <a data-href="#/games" class="nav-link" data-nav="games">Games</a>
+    <a data-href="#/catalog" class="nav-link" data-nav="catalog">Catalog</a>
+    <a data-href="#/create" class="nav-link" data-nav="create">Create</a>
+    <a data-href="#/robux" class="nav-link" data-nav="robux">Robux</a>
+    <form class="nav-search" id="nav-search" role="search">
+      <input id="search-input" placeholder="Search" autocomplete="off" spellcheck="false">
+      <img src="ic-search-gray@3x.png" alt="">
+    </form>
+    <div class="nav-user">
+      <span class="nav-who"><img class="bc-badge-nav" id="nav-bc" alt="" hidden><a id="nav-name" data-my-profile data-href="#/home"></a>: <span id="nav-age" class="age"></span></span>
+      <a data-href="#/chat" class="nav-icon" aria-label="Messages"><img src="img/app/ic-notification.png" alt=""></a>
+      <a data-href="#/robux" class="nav-robux" aria-label="Robux"><img src="img/robux/white.png" alt=""><span data-robux></span></a>
+      <button id="gear" aria-label="Settings">
+        <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm9 5v-3l-2.4-.6a7 7 0 0 0-.8-1.9l1.3-2.1-2.1-2.1-2.1 1.3a7 7 0 0 0-1.9-.8L12.5 2h-3l-.6 2.4a7 7 0 0 0-1.9.8L4.9 3.9 2.8 6l1.3 2.1a7 7 0 0 0-.8 1.9L1 10.5v3l2.4.6c.2.7.4 1.3.8 1.9l-1.3 2.1L5 20.2l2.1-1.3c.6.4 1.2.6 1.9.8l.5 2.3h3l.6-2.4a7 7 0 0 0 1.9-.8l2.1 1.3 2.1-2.1-1.3-2.1c.4-.6.6-1.2.8-1.9z"/></svg>
+      </button>
+      <div id="gear-menu" hidden><button data-href="#/settings">Settings</button><button class="switch-platform"></button><button class="switch-platform"></button><button class="switch-platform"></button><button data-href="#/admin" class="admin-only">Admin</button><button id="logout">Log Out</button></div>
+    </div>
+  </header>
+  <!-- Website side menu (the hamburger): your name, then every page -->
+  <nav class="side-menu" id="side-menu" aria-label="Menu">
+    <div class="sm-name" id="sm-name"></div>
+    <a data-href="#/home" data-side="home"><img src="ic-home.png" alt="">Home</a>
+    <a data-href="#/home" data-my-profile data-side="profile"><img src="img/more/profile.png" alt="">Profile</a>
+    <a data-href="#/chat" data-side="chat"><img src="img/more/message.png" alt="">Messages</a>
+    <a data-href="#/friends" data-side="friends"><img src="img/more/friends.png" alt="">Friends</a>
+    <a data-href="#/avatar" data-side="avatar"><img src="ic-avatareditor.png" alt="">Avatar</a>
+    <a data-href="#/avatar" data-side="inventory"><img src="img/more/inventory.png" alt="">Inventory</a>
+    <a data-href="#/catalog" data-side="catalog"><img src="img/more/catalog.png" alt="">Catalog</a>
+    <a data-href="#/groups" data-side="groups"><img src="img/more/groups.png" alt="">Groups</a>
+    <a data-href="#/feed" data-side="feed"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1.5"/><path d="M7 8h2M11 8h6M7 12h2M11 12h6M7 16h2M11 16h6"/></svg>My Feed</a>
+    <a data-href="#/giftcards" data-side="giftcards"><img src="img/more/gift.png" alt="">Gift Cards</a>
+    <a data-href="#/promocodes" data-side="promo"><svg viewBox="0 0 24 24"><path d="M3 7h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4z"/><path d="M14 7v12" stroke-dasharray="2 2"/></svg>Promo Codes</a>
+    <a data-href="#/star" data-side="star"><img src="img/more/star.png" alt="">Star Creator</a>
+    <a data-href="#/404" data-side="blog"><img src="img/more/blog.png" alt="">Blog</a>
+    <a data-href="#/bc" class="btn blue sm-upgrade">Upgrade Now</a>
+  </nav>
+
+  <!-- Mobile app: blue title bar + bottom tab bar (LuaApp TopBar / BottomBar) -->
+  <header class="app-top">
+    <a data-href="#/home" class="app-back" id="app-back" aria-label="Back" hidden><img src="img/app/ic-back.png" alt=""></a>
+    <div class="app-hist" id="app-hist" hidden><button type="button" id="app-prev" aria-label="Back"></button><button type="button" id="app-next" aria-label="Forward"></button></div>
+    <div class="app-head"><h1 id="app-title">Home</h1><small id="app-sub"></small></div>
+    <!-- TopBar.lua: search, Robux and notifications, right-aligned (34px buttons, 2px apart, 13px margin) -->
+    <div class="app-icons">
+      <button class="app-icon app-search-btn" id="app-search-btn" aria-label="Search"><img src="img/app/ic-search.png" alt=""></button>
+      <a data-href="#/robux" class="app-icon app-robux" aria-label="Robux"><img src="img/app/ic-ROBUX.png" alt=""></a>
+      <button class="app-icon app-chat-gear" id="app-chat-gear" aria-label="Chat settings" hidden><svg viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/><path d="M10.3 2h3.4l.5 2.7 1.9.8 2.3-1.6 2.4 2.4-1.6 2.3.8 1.9 2.7.5v3.4l-2.7.5-.8 1.9 1.6 2.3-2.4 2.4-2.3-1.6-1.9.8-.5 2.7h-3.4l-.5-2.7-1.9-.8-2.3 1.6-2.4-2.4 1.6-2.3-.8-1.9L2 13.7v-3.4l2.7-.5.8-1.9-1.6-2.3 2.4-2.4 2.3 1.6 1.9-.8z" fill-rule="evenodd"/></svg></button>
+      <button class="app-icon app-stream" id="stream-btn" aria-label="Notifications"><img src="img/app/ic-notification.png" alt=""><span class="stream-badge" id="stream-badge" hidden></span></button>
+    </div>
+    <!-- App chat gear menu, then "Report User?" -->
+    <div class="app-chat-menu" id="app-chat-menu" hidden><button type="button" data-a="add">Add Friends</button><button type="button" data-a="profile">View Profile</button><button type="button" data-a="report">Report Abuse</button></div>
+    <form class="app-search" id="app-search" hidden>
+      <input id="app-search-input" placeholder="Search games" autocomplete="off" spellcheck="false">
+      <button type="button" id="app-search-cancel">Cancel</button>
+    </form>
+  </header>
+  <div class="stream" id="stream" hidden>
+    <div class="stream-box"><h2>Notifications</h2><div id="stream-list"></div></div>
+  </div>
+  <!-- BottomBar.lua / BottomBarButton.lua -->
+  <nav class="app-bottom">
+    <a data-href="#/home" data-tab="home"><img class="off" src="img/app/ic-home.png" alt=""><img class="on" src="img/app/ic-home-on.png" alt=""><span>Home</span></a>
+    <a data-href="#/games" data-tab="games"><img class="off" src="img/app/ic-games.png" alt=""><img class="on" src="img/app/ic-games-on.png" alt=""><span>Games</span></a>
+    <a data-href="#/catalog" data-tab="catalog" class="tab-catalog"><img class="off" src="img/app/ic-catalog.png" alt=""><img class="on" src="img/app/ic-catalog-on.png" alt=""><span>Catalog</span></a>
+    <a data-href="#/avatar" data-tab="avatar"><img class="off" src="img/app/ic-avatar.png" alt=""><img class="on" src="img/app/ic-avatar-on.png" alt=""><span>Avatar</span></a>
+    <a data-href="#/chat" data-tab="chat"><img class="off" src="img/app/ic-chat.png" alt=""><img class="on" src="img/app/ic-chat-on.png" alt=""><span>Chat</span></a>
+    <a data-href="#/more" data-tab="more"><img class="off" src="img/app/ic-more.png" alt=""><img class="on" src="img/app/ic-more-on.png" alt=""><span>More</span></a>
+  </nav>
+
+  <main>
+    <div id="site-msgs"></div>
+    <!-- User Ads (website only): the 728x90 banner over the page -->
+    <div class="ad-slot" data-ad="banner" hidden></div>
+
+    <!-- Admin (Hidxlol only): site message bars, Robux, bans -->
+    <div class="page" id="page-admin" hidden>
+      <h1 class="page-title">Admin</h1>
+      <h2 class="admin-h">Site Messages</h2>
+      <form class="admin-form" id="admin-form">
+        <textarea id="admin-text" maxlength="300" rows="3" placeholder="We're currently undergoing maintenance."></textarea>
+        <input id="admin-link" type="text" inputmode="url" autocomplete="off" maxlength="500" placeholder="Link (optional) — opens when the message is clicked">
+        <button class="btn green" id="admin-send" type="submit">Send</button>
+        <div class="hint" id="admin-err"></div>
+      </form>
+      <div id="admin-msgs"></div>
+      <p class="admin-empty" id="admin-empty">No messages are showing.</p>
+
+      <!-- Accessories: import a Roblox accessory (or a mesh), place it on a 3D R6 / R15 character, price it -->
+      <h2 class="admin-h">Accessories</h2>
+      <div class="acc-maker" id="acc-maker">
+        <div class="acc-view" id="acc-view"></div>
+        <form class="acc-form" id="acc-form">
+          <label class="btn gray acc-import">Import Korone File<input type="file" id="acc-file" accept=".rbxm,.rbxmx,.rbxl,.rbxlx" hidden></label>
+          <select id="acc-found" hidden></select>
+          <div class="acc-row">
+            <label class="acc-lbl">Mesh</label>
+            <input id="acc-mesh-id" placeholder="Korone mesh id" inputmode="numeric" autocomplete="off">
+            <button type="button" class="btn gray" id="acc-mesh-load">Load</button>
+            <label class="btn gray">Upload<input type="file" id="acc-mesh-file" accept=".mesh,.obj" hidden></label>
+          </div>
+          <div class="acc-row">
+            <label class="acc-lbl">Texture</label>
+            <input id="acc-tex-id" placeholder="Korone image id" inputmode="numeric" autocomplete="off">
+            <button type="button" class="btn gray" id="acc-tex-load">Load</button>
+            <label class="btn gray">Upload<input type="file" id="acc-tex-file" accept="image/png,image/jpeg" hidden></label>
+          </div>
+          <div class="acc-row">
+            <input id="acc-name" maxlength="50" placeholder="Accessory name" autocomplete="off">
+          </div>
+          <div class="acc-row">
+            <label class="acc-lbl">Category</label>
+            <select id="acc-cat"></select>
+            <label class="acc-lbl">On</label>
+            <select id="acc-att"></select>
+          </div>
+          <div class="acc-move" id="acc-move"></div>
+          <div class="acc-row">
+            <label class="acc-lbl">Price</label>
+            <label class="cl-price"><img src="img/robux/green.png" alt="R$"><input id="acc-price" type="number" min="0" max="1000000" step="1" value="0"></label>
+            <button type="button" class="btn gray" id="acc-reset">New</button>
+            <button type="submit" class="btn green" id="acc-save">Save</button>
+          </div>
+          <div class="hint" id="acc-err"></div>
+        </form>
+      </div>
+      <div class="acc-list" id="acc-list"></div>
+
+      <!-- Bundles: pick catalog items (body parts, accessories, shirts, pants, a face), a thumbnail and a price -->
+      <h2 class="admin-h">Bundles</h2>
+      <form class="acc-form bdl-form" id="bdl-form">
+        <div class="acc-row">
+          <label class="bdl-thumb" title="Thumbnail"><img id="bdl-thumb-img" alt="" hidden><span id="bdl-thumb-txt">Thumbnail</span><input type="file" id="bdl-thumb" accept="image/png,image/jpeg,image/webp" hidden></label>
+          <div class="bdl-fields">
+            <input id="bdl-name" maxlength="50" placeholder="Bundle name" autocomplete="off">
+            <textarea id="bdl-desc" maxlength="300" rows="2" placeholder="Description"></textarea>
+          </div>
+        </div>
+        <div class="acc-row">
+          <label class="acc-lbl">Face</label>
+          <select id="bdl-face"></select>
+        </div>
+        <div class="acc-row"><input id="bdl-search" placeholder="Search items to add" autocomplete="off" spellcheck="false"></div>
+        <div class="bdl-picks" id="bdl-picks"></div>
+        <div class="bdl-chosen" id="bdl-chosen"></div>
+        <div class="acc-row">
+          <label class="acc-lbl">Price</label>
+          <label class="cl-price"><img src="img/robux/green.png" alt="R$"><input id="bdl-price" type="number" min="0" max="1000000" step="1" value="0"></label>
+          <button type="submit" class="btn green">Save Bundle</button>
+        </div>
+        <div class="hint" id="bdl-err"></div>
+      </form>
+      <div class="acc-list" id="bdl-list"></div>
+
+      <!-- Prices: faces and the built-in bundles -->
+      <h2 class="admin-h">Prices</h2>
+      <div class="acc-row price-bar">
+        <select id="price-kind"><option value="faces">Faces</option><option value="bundles">Bundles</option></select>
+        <input id="price-search" placeholder="Search" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="acc-list" id="price-list"></div>
+
+      <h2 class="admin-h">Promo Codes</h2>
+      <form class="acc-form promo-admin" id="promo-admin">
+        <div class="acc-row">
+          <input id="pa-code" maxlength="40" placeholder="Code (empty = random)" autocomplete="off" autocapitalize="characters" spellcheck="false">
+        </div>
+        <div class="acc-row">
+          <label class="acc-lbl">Robux</label>
+          <label class="cl-price"><img src="img/robux/green.png" alt="R$"><input id="pa-robux" type="number" min="0" max="1000000" step="1" value="0"></label>
+          <label class="acc-lbl">Uses</label>
+          <input id="pa-uses" type="number" min="0" max="1000000" step="1" value="0" title="0 = unlimited">
+        </div>
+        <div class="acc-row">
+          <label class="acc-lbl">Expires</label>
+          <input id="pa-expires" type="datetime-local">
+        </div>
+        <div class="acc-row"><input id="pa-search" placeholder="Search an accessory or item to give (optional)" autocomplete="off" spellcheck="false"></div>
+        <div class="bdl-picks" id="pa-picks"></div>
+        <div class="bdl-chosen" id="pa-chosen"></div>
+        <div class="acc-row"><button type="submit" class="btn green">Generate Code</button></div>
+        <div class="hint" id="pa-msg"></div>
+      </form>
+      <div id="pa-list"></div>
+
+      <h2 class="admin-h">Star Creators</h2>
+      <form class="acc-form" id="star-admin">
+        <div class="acc-row">
+          <input id="sa-user" maxlength="20" placeholder="Username (needs 100,000 followers)" autocomplete="off" spellcheck="false">
+          <button class="btn green" type="submit">Invite</button>
+        </div>
+        <div class="hint" id="sa-msg"></div>
+      </form>
+      <div id="sa-list"></div>
+
+      <h2 class="admin-h">Robux</h2>
+      <form class="admin-form admin-row" id="admin-robux">
+        <input id="admin-robux-user" maxlength="20" placeholder="Username (empty = you)" spellcheck="false" autocomplete="off" autocapitalize="off">
+        <input id="admin-robux-amount" type="number" min="1" max="1000000" step="1" placeholder="Amount" inputmode="numeric">
+        <button class="btn green" type="submit">Send Robux</button>
+      </form>
+      <div class="hint" id="admin-robux-msg"></div>
+
+      <h2 class="admin-h">Ban</h2>
+      <form class="admin-form" id="admin-ban">
+        <input id="admin-ban-user" maxlength="20" placeholder="Username" spellcheck="false" autocomplete="off" autocapitalize="off">
+        <select id="admin-ban-hours" aria-label="Ban length">
+          <option value="1">1 Hour</option>
+          <option value="24" selected>1 Day</option>
+          <option value="48">2 Days</option>
+          <option value="72">3 Days</option>
+          <option value="168">7 Days</option>
+          <option value="0">Forever (Account Deleted)</option>
+        </select>
+        <textarea id="admin-ban-reason" maxlength="500" rows="3" placeholder="Reason (shown as the Moderator Note)"></textarea>
+        <button class="btn red" type="submit">Ban</button>
+        <div class="hint" id="admin-ban-msg"></div>
+      </form>
+      <div id="admin-bans"></div>
+
+      <h2 class="admin-h">Developer Exchange</h2>
+      <div id="admin-devex"></div>
+
+      <h2 class="admin-h">Appeals</h2>
+      <div id="admin-appeals"></div>
+
+      <h2 class="admin-h">Purchases</h2>
+      <div id="admin-purchases"></div>
+
+      <h2 class="admin-h">Reports</h2>
+      <div id="admin-reports"></div>
+
+      <h2 class="admin-h">Support Messages</h2>
+      <div id="admin-support"></div>
+    </div>
+
+    <div class="page" id="page-home" hidden>
+      <h1 class="page-title">Home</h1>
+      <div class="hello">
+        <div class="headshot big"><img data-avatar="headshot" data-size="150" alt=""></div>
+        <!-- HomeHeaderUserInfo: the Builders Club logo with the name (phone: the small one before it) -->
+        <div class="hello-text">
+          <h2><img class="bc-badge-small" id="hello-bc-small" alt="" hidden><span class="hello-word">Hello, </span><span id="hello-name"></span><span class="hello-word">!</span></h2>
+          <img class="bc-badge" id="hello-bc" alt="" hidden>
+        </div>
+        <a data-href="#/download" class="btn blue pwa-home-download">Download</a>
+      </div>
+      <!-- Friends carousel (HomePage / UserCarousel): Add Friends, then friends by presence -->
+      <div class="home-friends" id="home-friends-sec" hidden>
+        <div class="sec-head"><h2 id="home-friends-title">Friends</h2><a data-href="#/friends" class="see-all">See All</a></div>
+        <div class="fr-carousel" id="home-friends"></div>
+      </div>
+      <div id="home-continue" hidden>
+        <div class="sec-head"><h2>My Recent</h2><a data-href="#/games" class="see-all">See All<span class="web-only"> →</span></a></div>
+        <div class="carousel-row" id="home-games"></div>
+      </div>
+      <div id="home-activity-sec" hidden>
+        <div class="sec-head"><h2>Friend Activity</h2><a data-href="#/friends" class="see-all">See All<span class="web-only"> →</span></a></div>
+        <div class="carousel-row" id="home-activity"></div>
+      </div>
+      <div id="home-favs-sec" hidden>
+        <div class="sec-head"><h2>Favorites</h2><a data-href="#/games" class="see-all">See All<span class="web-only"> →</span></a></div>
+        <div class="carousel-row" id="home-favs"></div>
+      </div>
+      <section class="home-accounts" id="home-accounts-sec">
+        <div class="sec-head"><h2>Players</h2></div>
+        <div class="home-account-list" id="home-accounts-list"></div>
+        <button class="home-accounts-more" id="home-accounts-more" type="button" hidden>Show more</button>
+      </section>
+      <!-- App (HomePage FeedSection / MyFeedButton): a centred "View My Feed" button opens My Feed. Website: the side menu -->
+      <div class="home-feed-sec"><a class="my-feed-btn" data-href="#/feed">View My Feed</a></div>
+      <p class="feed-moved">Looking for My Feed? It's now in <a data-href="#/feed">side menu</a></p>
+    </div>
+
+    <!-- My Feed page (website side menu) -->
+    <div class="page" id="page-feed" hidden>
+      <h1 class="page-title">My Feed</h1>
+      <div class="feed" id="feed-page"></div>
+    </div>
+
+    <!-- GamesHub: a carousel per game sort -->
+    <div class="page" id="page-games" hidden></div>
+
+    <!-- GamesList: See All on a sort -->
+    <div class="page" id="page-gameslist" hidden></div>
+
+    <!-- Report Abuse (report.js) -->
+    <div class="page" id="page-report" hidden></div>
+
+    <!-- ConversationHub: conversation list + the open conversation -->
+    <div class="page" id="page-chat" hidden>
+      <div class="chat-app">
+        <aside class="convo-hub">
+          <div class="hub-head">
+            <h2>Chat</h2>
+            <button id="create-chat" aria-label="Create chat"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.5"/></svg></button>
+          </div>
+          <form id="new-chat" hidden>
+            <input id="new-chat-user" placeholder="Username to chat with" maxlength="20" spellcheck="false" autocomplete="off">
+          </form>
+          <div id="convo-list"></div>
+        </aside>
+        <section class="convo" id="convo">
+          <div class="convo-head">
+            <a data-href="#/chat" class="convo-back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></a>
+            <span id="convo-name"></span>
+            <span id="convo-device"></span>
+            <!-- Website chat window: Chat Details (gear) and close -->
+            <button type="button" class="convo-tool" id="convo-details-btn" title="Chat Details" aria-label="Chat Details"><svg viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/><path d="M10.3 2h3.4l.5 2.7 1.9.8 2.3-1.6 2.4 2.4-1.6 2.3.8 1.9 2.7.5v3.4l-2.7.5-.8 1.9 1.6 2.3-2.4 2.4-2.3-1.6-1.9.8-.5 2.7h-3.4l-.5-2.7-1.9-.8-2.3 1.6-2.4-2.4 1.6-2.3-.8-1.9L2 13.7v-3.4l2.7-.5.8-1.9-1.6-2.3 2.4-2.4 2.3 1.6 1.9-.8z" fill-rule="evenodd"/></svg></button>
+            <a data-href="#/chat" class="convo-tool convo-close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+          </div>
+          <div id="convo-msgs"></div>
+          <form id="convo-form">
+            <input id="convo-input" placeholder="Send a message" maxlength="300" autocomplete="off">
+            <!-- ChatInputBar: in the app a round 32px send button, gray until there is something to send -->
+            <button class="btn blue convo-send" type="submit" aria-label="Send"><span>Send</span><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.5-6.5z"/></svg></button>
+          </form>
+          <!-- Chat Details (website): members, "..." for View Profile / Report, then Continue to report? -->
+          <div class="convo-details" id="convo-details" hidden>
+            <div class="cd-head"><button type="button" class="cd-back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><b>Chat Details</b><a data-href="#/chat" class="cd-x" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></a></div>
+            <div class="cd-body">
+              <div class="cd-label">Members</div>
+              <button type="button" class="cd-row cd-add" id="cd-add"><i>+</i><span>Add Friends</span></button>
+              <div class="cd-row cd-member"><img id="cd-thumb" alt=""><div><b id="cd-name"></b><small id="cd-status"></small></div><button type="button" class="cd-more" id="cd-more" aria-label="More">&middot;&middot;&middot;</button>
+                <div class="cd-menu" id="cd-menu" hidden><button type="button" id="cd-profile">View Profile</button><button type="button" id="cd-report">Report</button></div></div>
+            </div>
+            <div class="cd-confirm" id="cd-confirm" hidden><p>Continue to report?</p><div><button type="button" class="btn gray" id="cd-cancel">Cancel</button><button type="button" class="btn cd-red" id="cd-go">Report</button></div></div>
+          </div>
+          <div class="convo-empty" id="convo-empty">Pick a conversation, or start a new one with <b>+</b></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Avatar Editor (AvatarStarterScriptV2): 3D room + category menu, page tabs, page content -->
+    <div class="page" id="page-avatar" hidden>
+      <div class="ae-pc-top">
+        <h1 class="page-title">Avatar Editor</h1>
+      </div>
+      <div class="ae">
+        <div class="ae-left">
+          <div class="ae-view" id="ae-view">
+            <div class="ae-loading">Loading...</div>
+            <div class="ae-type" id="ae-type"><button data-type="R6">R6</button><button data-type="R15">R15</button></div>
+            <button class="ae-full" id="ae-full" aria-label="Full view"><svg viewBox="0 0 24 24"><path class="ex" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="co" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button>
+          </div>
+          <!-- PC website: scaling sliders under the avatar (R15 only, so off for R6) -->
+          <div class="ae-scale" id="ae-scale"></div>
+        </div>
+        <div class="ae-menu">
+          <!-- PC website: a tab per category, each with a dropdown of its pages -->
+          <nav class="ae-pc-tabs" id="ae-pc-tabs"></nav>
+          <!-- App: category circle + page tabs -->
+          <div class="ae-head">
+            <button class="ae-cat" id="ae-cat" aria-label="Categories"><span class="ae-ring"></span><span id="ae-cat-icon"></span></button>
+            <div class="ae-tabs" id="ae-tabs"></div>
+          </div>
+          <div class="ae-cats" id="ae-cats" hidden></div>
+          <div class="ae-content">
+            <h3 class="ae-page-title" id="ae-page-title"></h3>
+            <div id="ae-content"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Builders Club: your membership and the three plans (Classic, Turbo, Outrageous) -->
+    <div class="page" id="page-bc" hidden>
+      <h1 class="page-title">Upgrade to Builders Club</h1>
+      <div class="bcx">
+        <div class="bcx-main">
+          <div class="bc-status" id="bc-status"></div>
+          <div class="bcx-scroll"><table class="bcx-table" id="bc-table"></table></div>
+        </div>
+        <aside class="bcx-side">
+          <h4>Buy Robux</h4>
+          <p>Robux is the currency used across games and the Catalog. Grab gear for your avatar, buy limiteds to sell and trade, and more.</p>
+          <a class="btn-bcg" href="#/robux">Buy Robux</a>
+          <h4>Buy Robux with</h4>
+          <a class="bcx-pay" href="#/robux"><img src="img/bc/mol-rixty.png" alt="MOL Points / Rixty"></a>
+          <a class="bcx-pay" href="#/robux"><img src="img/bc/itunes.png" alt="iTunes In-App Purchase"></a>
+          <hr>
+          <h4>Game Cards</h4>
+          <a href="#/giftcards"><img class="bcx-cards" src="img/bc/game-cards.png" alt="Game cards"></a>
+          <div class="bcx-cardlinks"><a class="btn-bcg small" href="#/giftcards">Where to Buy</a><a href="#/redeem" data-redeem>Redeem Card</a></div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Profile (profile.js) -->
+    <div class="page" id="page-profile" hidden></div>
+
+    <!-- Friends: requests, add by username, your friends and where they are -->
+    <div class="page" id="page-friends" hidden>
+      <h1 class="page-title">My Friends</h1>
+      <!-- PC website: Friends / Following / Followers / Requests tabs -->
+      <nav class="fr-tabs" id="fr-tabs">
+        <button type="button" data-ftab="friends" class="on">Friends</button>
+        <button type="button" data-ftab="following">Following</button>
+        <button type="button" data-ftab="followers">Followers</button>
+        <button type="button" data-ftab="requests">Requests</button>
+      </nav>
+      <form class="fr-add" id="fr-add">
+        <input id="fr-add-input" placeholder="Add friend by username" maxlength="20" spellcheck="false" autocomplete="off" autocapitalize="off">
+        <button class="btn blue" type="submit">Add Friend</button>
+      </form>
+      <div class="hint" id="fr-add-msg"></div>
+      <div id="fr-requests"></div>
+      <div id="fr-list"></div>
+      <div id="fr-follows" hidden></div>
+    </div>
+
+
+    <!-- Groups: your groups down the left (website), the group in the middle, Join / Leave on the right -->
+    <div class="page" id="page-groups" hidden>
+      <div class="gr-layout">
+        <aside class="gr-side">
+          <button class="btn green gr-create-btn" type="button" data-href="#/groups/create">Create</button>
+          <div class="gr-mine" id="gr-mine"></div>
+        </aside>
+        <div class="gr-main">
+          <form class="gr-search" id="gr-search" role="search">
+            <input id="gr-search-input" placeholder="Search all groups" maxlength="50" autocomplete="off" spellcheck="false">
+            <button class="btn gray" type="submit">Search</button>
+          </form>
+          <div id="gr-body"></div>
+        </div>
+        <aside class="gr-right">
+          <div class="gr-controls" id="gr-controls" hidden><h3>Controls</h3><div id="gr-control-btns"></div></div>
+          <div class="ad-slot" data-ad="skyscraper" hidden></div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- User Ads (website only): upload an ad at one of three sizes, then bid Robux to run it for a day -->
+    <div class="page" id="page-ads" hidden>
+      <h1 class="page-title">Create a User Ad</h1>
+      <p class="ads-intro">Bid Robux to advertise your games and groups across the site. Download, edit and upload one of these templates:</p>
+      <ul class="ads-templates" id="ads-templates">
+        <li><span>728 x 90 Banner</span><button class="btn blue" type="button" data-template="banner">Download</button></li>
+        <li><span>160 x 600 Skyscraper</span><button class="btn blue" type="button" data-template="skyscraper">Download</button></li>
+        <li><span>300 x 250 Rectangle</span><button class="btn blue" type="button" data-template="rectangle">Download</button></li>
+      </ul>
+      <form class="ads-form" id="ads-form">
+        <label>Upload an Ad <span class="ads-file"><input type="file" id="ads-file" accept="image/png,image/jpeg,image/webp,image/gif"><span id="ads-file-info"></span></span></label>
+        <label>Name Your Ad <input id="ads-name" maxlength="60" autocomplete="off" spellcheck="false"></label>
+        <label>Link To <select id="ads-link"></select></label>
+        <img class="ads-preview" id="ads-preview" alt="" hidden>
+        <div class="hint form-err" id="ads-err"></div>
+        <button class="btn green ads-upload" type="submit">Upload</button>
+      </form>
+      <h2 class="ads-head">User Ads</h2>
+      <div class="ads-list" id="ads-list"></div>
+    </div>
+
+    <!-- Catalog: free items to get, then wear in the Avatar Editor -->
+    <div class="page" id="page-catalog" hidden>
+      <h1 class="page-title">Catalog</h1>
+      <!-- Item details (#/catalog/item/<id>): picture, name, by, price, type, description, Buy, Recommended Items -->
+      <div class="cat-item" id="cat-item" hidden></div>
+      <!-- App: the mobile catalog (category menu, search, Featured Items on Korone as a list) -->
+      <div class="cat-app">
+        <div class="cat-bar">
+          <button class="cat-menu-btn" id="cat-menu-btn" type="button" aria-label="Category, Filter and Sorting"><img src="img/ui/catalog/hamburger.png" alt=""></button>
+          <form class="cat-search" id="cat-search" role="search"><input id="cat-search-input" placeholder="Search" autocomplete="off" spellcheck="false"><img src="ic-search-gray@3x.png" alt=""></form>
+        </div>
+        <div class="cat-filter" id="cat-filter" hidden>
+          <div class="cf-tabs"><button type="button" data-tab="category">Category</button><button type="button" data-tab="filter">Filter</button><button type="button" data-tab="sorting">Sorting</button></div>
+          <div class="cf-body" id="cf-body"></div>
+          <div class="cf-actions"><button type="button" class="cf-cancel" id="cf-cancel">Cancel</button><button type="button" class="cf-apply" id="cf-apply">Apply</button></div>
+        </div>
+        <h2 class="cat-head" id="cat-head">Featured Items on Korone</h2>
+        <div class="cat-list" id="cat-list"></div>
+      </div>
+      <!-- PC website (2018 /catalog): Catalog, search + category, the Category tree, Featured Items on Korone -->
+      <div class="cat-pc">
+        <div class="cpc-top">
+          <h1>Catalog</h1>
+          <form class="cpc-search" id="cpc-search" role="search">
+            <input id="cpc-q" placeholder="Search" autocomplete="off" spellcheck="false">
+            <select id="cpc-cat" aria-label="Category"></select>
+            <button type="submit" aria-label="Search"><img src="ic-search-gray@3x.png" alt=""></button>
+          </form>
+        </div>
+        <div class="cpc-body">
+          <aside class="cpc-side"><h2>Category</h2><div id="cpc-cats"></div></aside>
+          <div class="cpc-main">
+            <div class="cpc-head"><h2 id="cpc-title">Featured Items on Korone</h2><a class="btn green cpc-buy" data-href="#/robux">Buy Robux</a></div>
+            <div class="cpc-grid" id="cpc-grid"></div>
+            <button type="button" class="cpc-more" id="cpc-more" hidden>View All Featured Items</button>
+          </div>
+        </div>
+      </div>
+      <div class="sec-head"><h2>Bundles</h2></div>
+      <div class="catalog-grid" id="catalog-bundles"></div>
+      <div class="sec-head" id="catalog-animations-head" hidden><h2>Animations</h2></div>
+      <div class="catalog-grid" id="catalog-animations"></div>
+      <div class="sec-head" id="catalog-accessories-head" hidden><h2>Accessories</h2></div>
+      <div class="catalog-grid" id="catalog-accessories"></div>
+      <div class="sec-head" id="catalog-heads-head" hidden><h2>Heads</h2></div>
+      <div class="catalog-grid" id="catalog-heads"></div>
+      <div class="sec-head" id="catalog-tshirts-head" hidden><h2>T-Shirts</h2></div>
+      <div class="catalog-grid" id="catalog-tshirts"></div>
+      <div class="sec-head"><h2>Shirts</h2></div>
+      <div class="catalog-grid" id="catalog-shirts"></div>
+      <div class="sec-head" id="catalog-pants-head" hidden><h2>Pants</h2></div>
+      <div class="catalog-grid" id="catalog-pants"></div>
+      <div class="sec-head"><h2>Faces</h2></div>
+      <div class="catalog-grid" id="catalog-grid"></div>
+    </div>
+
+    <!-- Create: your games, opened in Studio -->
+    <div class="page" id="page-create" hidden>
+      <div class="create-head">
+        <h1 class="page-title">Create</h1>
+        <div class="create-btns"><a class="btn gray ads-link" data-href="#/ads">User Ads</a><button class="btn green" id="create-new">Create New Game</button></div>
+      </div>
+      <nav class="cr-tabs" id="cr-tabs"><button type="button" data-crtab="mine" class="on">My Creations</button><button type="button" data-crtab="devex">Developer Exchange</button></nav>
+      <!-- Developer Exchange: earned Robux (70% of sales, 1 R$ per new player) exchanged for websim credits -->
+      <div class="devex" id="create-devex" hidden>
+        <div class="dx-stats">
+          <div><span>Earned</span><b id="dx-earned">0</b></div>
+          <div><span>Can exchange</span><b id="dx-avail">0</b></div>
+          <div><span>Exchanged</span><b id="dx-done">0</b></div>
+        </div>
+        <p class="dx-rules">Get 70% of every shirt, pants and gamepass sale (30% commission) and R$ 1 for each new player of your games. Exchange 10,000 earned Robux or more: 1 Robux = 0.25 credits, sent to your websim account by the admin.</p>
+        <form class="dx-form" id="dx-form">
+          <label class="cl-price"><img src="img/robux/green.png" alt="R$"><input id="dx-amount" type="number" inputmode="numeric" min="10000" step="1" placeholder="10000" aria-label="Robux to exchange"></label>
+          <span class="dx-gets" id="dx-gets">= 2,500 credits</span>
+          <button class="btn green" type="submit">Request Exchange</button>
+          <div class="hint form-err" id="dx-err"></div>
+        </form>
+        <h3 class="dx-h">Requests</h3>
+        <div class="dx-list" id="dx-requests"></div>
+        <h3 class="dx-h">Recent Earnings</h3>
+        <div class="dx-list" id="dx-recent"></div>
+      </div>
+      <div id="create-mine">
+      <div class="create-list" id="create-list"></div>
+
+      <!-- Clothing: upload a shirt or pants template (see it on a 3D character first), set its price -->
+      <div class="sec-head shirts-head">
+        <h2>Clothing</h2>
+        <button class="see-all" type="button" id="shirt-template">Get Template</button>
+      </div>
+      <div class="cl-kinds" id="cl-kinds"><button type="button" data-kind="shirt" class="on">Shirt</button><button type="button" data-kind="pants">Pants</button></div>
+      <form class="shirt-up" id="shirt-up">
+        <label class="shirt-pick"><img id="shirt-preview" alt=""><span>Choose Image</span><input type="file" id="shirt-file" accept="image/png,image/jpeg,image/webp" hidden></label>
+        <input id="shirt-name" maxlength="50" placeholder="Shirt name" spellcheck="false" autocomplete="off">
+        <label class="cl-price" title="Price"><img src="img/robux/green.png" alt="R$"><input id="shirt-price" type="number" inputmode="numeric" min="5" max="1000000" step="1" value="5" aria-label="Price in Robux"></label>
+        <button class="btn green" type="submit" id="shirt-submit">Upload</button>
+        <div class="hint form-err" id="shirt-err"></div>
+        <div class="cl-preview" id="cl-preview" hidden></div>
+      </form>
+      <div class="catalog-grid" id="my-shirts"></div>
+      </div>
+    </div>
+
+    <!-- Robux: Buy Robux (app: the balance and a list of packs; PC: the art card and pack cards) -->
+    <div class="page" id="page-robux" hidden>
+      <div class="rbx-pc-head"><h1 class="page-title">Buy Robux&trade;</h1><span class="rbx-pc-logo"><img src="img/logo.png" alt="Korone"><small>Powering Imagination</small></span></div>
+      <div class="rbx-store">
+        <div class="rbx-current">Current Balance: R$ <span data-robux></span></div>
+        <div class="rbx-hero">
+          <img class="rbx-art" src="img/robux/hero-pc.jpg" alt="">
+          <div class="rbx-logo"><img src="img/logo.png" alt="Korone"><span>Powering Imagination&trade;</span></div>
+          <p class="rbx-pitch-app">Buy Robux to customize your avatar and get items in game!</p>
+          <p class="rbx-pitch-pc">Get Robux to purchase upgrades for your avatar or to buy special abilities in games.</p>
+        </div>
+        <div id="robux-packs"></div>
+        <a class="rbx-gift" data-href="#/giftcards"><img src="img/more/gift.png" alt="">Gift Cards &middot; Balance <b data-wallet>$0.00</b></a>
+      </div>
+    </div>
+
+    <!-- App: Buy Robux opens as a popup over the current page (the store moves in while it's open) -->
+    <div class="rbx-pop" id="robux-pop" hidden>
+      <div class="rbx-pop-box" role="dialog" aria-modal="true" aria-label="Buy Robux">
+        <button class="rbx-pop-x" type="button" aria-label="Close"><img src="ic-close-gray2@3x.png" alt=""></button>
+      </div>
+    </div>
+
+    <!-- Gift Cards (2018 /giftcards): where to buy cards, this month's free items by country and store -->
+    <div class="page" id="page-giftcards" hidden>
+      <div class="wb-head">
+        <h1>Where to buy Korone Cards</h1>
+        <img class="wb-cards" src="img/bc/game-cards.png" alt="">
+        <a class="btn-bcg wb-redeem" href="#/redeem">Redeem Card</a>
+      </div>
+      <div class="wb">
+        <ul class="wb-countries" id="wb-countries"></ul>
+        <div class="wb-main">
+          <div class="wb-month">
+            <b>This months free items</b>
+            <span>Ending in <em id="wb-left"></em></span>
+            <small id="wb-end"></small>
+          </div>
+          <div class="wb-items" id="wb-items"></div>
+          <section class="gc-panel wb-buy" id="gc-buy-box">
+            <h2>Buy a Gift Card</h2>
+            <div class="gc-card-art"><img src="img/credits.png" alt=""><span id="gc-face">$10.00</span></div>
+            <label class="gc-label" for="gc-amount">Amount</label>
+            <div class="gc-amount"><span>$</span><input id="gc-amount" type="number" inputmode="numeric" min="1" max="250" step="1" value="10"></div>
+            <div class="gc-eq" id="gc-eq"></div>
+            <button class="btn-bcg wide" id="gc-buy" type="button">Buy Gift Card</button>
+          </section>
+          <section class="gc-panel gc-mine" id="gc-mine" hidden>
+            <h2>Your Gift Cards</h2>
+            <div id="gc-list"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- Redeem Korone Card: enter a PIN into your gift card balance -->
+    <div class="page" id="page-redeem" hidden>
+      <h1 class="page-title">Redeem Korone Card</h1>
+      <div class="rd" id="gc-redeem-box">
+        <section class="rd-main">
+          <div>
+            <h2>Enter PIN</h2>
+            <input class="rd-pin" id="gc-code" maxlength="16" placeholder="PIN Code" autocomplete="off" autocapitalize="characters" spellcheck="false">
+            <button class="btn-bcg wide" id="gc-redeem" type="button">Redeem</button>
+            <div class="gc-msg" id="gc-msg"></div>
+            <div class="rd-balance">Your Balance: <img src="img/robux/green.png" alt=""><b data-wallet>$0.00</b></div>
+            <p class="rd-note">Your balance pays for Robux and Builders Club at checkout. Codes can be combined for more credit.</p>
+          </div>
+          <div class="rd-how">
+            <img class="rd-card" src="img/bc/redeem-card.jpg" alt="Gift card with its PIN">
+            <h3>How to Use</h3>
+            <ul>
+              <li><a href="#/giftcards">Buy a gift card</a>, or get a code from a friend.</li>
+              <li>Type the card PIN in the redeem box.</li>
+              <li>Combine cards for more credit.</li>
+            </ul>
+          </div>
+        </section>
+        <section class="rd-side">
+          <h2>Get credit for</h2>
+          <ul>
+            <li><img src="img/robux/green.png" alt="">Robux</li>
+            <li><img src="img/bc/icon_BC-16.png" alt="">Classic Builders Club</li>
+            <li><img src="img/bc/icon_TBC-16.png" alt="">Turbo Builders Club</li>
+            <li><img src="img/bc/icon_OBC-16.png" alt="">Outrageous Builders Club</li>
+          </ul>
+          <div class="rd-prizes" id="gc-prizes" hidden>
+            <h2><span id="gc-month"></span> Items</h2>
+            <p>Every card you redeem gives you 1 random item.</p>
+            <ul id="gc-prize-list"></ul>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Promo codes: Robux and/or an item from codes the admin makes -->
+    <!-- Star Creator program: followers needed, the invite, the perks and this month's codes -->
+    <div class="page" id="page-star" hidden>
+      <h1 class="page-title star-title"><img src="img/leaderboard/star-big.png" alt="">Star Creator</h1>
+      <div class="star" id="star-body"></div>
+    </div>
+
+    <div class="page" id="page-promo" hidden>
+      <h1 class="page-title">Redeem Promotions</h1>
+      <div class="promo">
+        <div class="promo-how">
+          <h3>How to Use</h3>
+          <p>Have you received a promotional code from one of our many events or give-aways?</p>
+          <p>This is the place to claim your goods. Enter the promotional code in the section to the right.</p>
+          <p class="promo-note">Promotional codes may expire, or only be active for a short period of time.</p>
+        </div>
+        <form class="promo-form" id="promo-form">
+          <label for="promo-code">Enter Your Code:</label>
+          <div class="promo-row">
+            <input id="promo-code" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false">
+            <button class="btn green" id="promo-go" type="submit">Redeem</button>
+          </div>
+          <div class="promo-msg" id="promo-msg" hidden><span class="promo-thumb"><svg viewBox="0 0 24 24"><path d="M2 10h4v11H2zM8 21h9.5a2 2 0 0 0 2-1.6l1.4-7A2 2 0 0 0 19 10h-5.5l.9-4.3A1.8 1.8 0 0 0 12.7 3.5L8 10z"/></svg></span><span id="promo-text"></span></div>
+        </form>
+      </div>
+    </div>
+
+    <!-- My Settings: Account Info, Security, Privacy, Billing, Notifications, App Settings (settings-page.js) -->
+    <div class="page" id="page-settings" hidden></div>
+
+    <!-- More (LuaApp MorePage): sections of rows; Settings and About are sub-pages -->
+    <div class="page" id="page-more" hidden>
+      <div class="more-table" id="more-table"></div>
+    </div>
+
+    <!-- Share Game to Chat (GameShareView): on tablets a centered column under a gray divider -->
+    <div class="page" id="page-share" hidden>
+      <div class="share-inner">
+        <div class="share-game"><img id="share-thumb" alt=""><div><b id="share-title"></b><span id="share-by"></span></div></div>
+        <div class="share-list" id="share-list"></div>
+      </div>
+    </div>
+
+    <div class="page" id="page-game" hidden>
+      <div class="detail">
+        <div class="detail-media">
+          <img class="detail-thumb" id="gd-thumb" alt="">
+          <iframe class="detail-thumb" id="gd-video" title="Game video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" hidden></iframe>
+          <div class="gd-dots" id="gd-dots" hidden></div>
+        </div>
+        <div class="detail-info">
+          <h1 id="gd-title"></h1>
+          <div class="by">By <b id="gd-by"></b></div>
+          <div class="gd-actions">
+            <button class="btn green play" id="gd-play" aria-label="Play">
+              <svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="#fff"/></svg><span class="play-text">Play</span><span class="play-price" id="gd-price" hidden></span>
+            </button>
+            <!-- GameDetailMoreButton: opens the contextual menu -->
+            <button class="gd-more" id="gd-more" aria-label="More"><img src="img/ui/game-more.png" alt=""></button>
+          </div>
+          <!-- GameVoteBar + GameFavoriteButton -->
+          <div class="gd-social">
+            <button class="gd-fav" id="gd-fav" aria-label="Favorite"><img alt=""><span id="gd-favs"></span></button>
+            <div class="gd-votes">
+              <button class="gd-vote up" id="gd-up" aria-label="Like"><svg viewBox="0 0 24 24"><path d="M2 10h4v11H2zM8 21V10l5-8c1.5 0 2.3 1 1.9 2.5L14 9h6c1.2 0 2 1 1.7 2.2l-2 7.8c-.3.9-1 1.5-1.9 1.5z"/></svg></button>
+              <div class="gd-bar"><div id="gd-bar"></div></div>
+              <button class="gd-vote down" id="gd-down" aria-label="Dislike"><svg viewBox="0 0 24 24"><path d="M2 3h4v11H2zM8 3v11l5 8c1.5 0 2.3-1 1.9-2.5L14 15h6c1.2 0 2-1 1.7-2.2l-2-7.8C19.4 4.1 18.7 3.5 17.8 3.5z"/></svg></button>
+              <b class="up" id="gd-upn"></b><b class="down" id="gd-downn"></b>
+            </div>
+          </div>
+          <!-- Tablet: Share to chat, and the share button -->
+          <div class="gd-share-row">
+            <a class="gd-share-chat" id="gd-share-chat"><i></i>Share to chat</a>
+            <button class="gd-share" id="gd-share" type="button" aria-label="Share"><i></i></button>
+          </div>
+          <div class="gd-msg" id="gd-msg" hidden></div>
+          <div class="stats">
+            <div><span>Playing</span><b id="gd-playing"></b></div>
+            <div><span>Visits</span><b id="gd-visits"></b></div>
+            <div><span>Max Players</span><b id="gd-max"></b></div>
+          </div>
+        </div>
+      </div>
+      <!-- Tablet: GameDetails tabs; phone and PC show About and Servers one after the other -->
+      <nav class="gd-tabs" id="gd-tabs">
+        <button type="button" data-gtab="about" class="on">About</button>
+        <button type="button" data-gtab="store">Store</button>
+        <button type="button" data-gtab="servers">Servers</button>
+      </nav>
+      <div class="gd-sec on" data-gsec="about" id="gd-about">
+      <h3>Description</h3>
+      <p id="gd-desc" class="desc"></p>
+      <div class="gd-report-row"><a class="gd-report" id="gd-report">Report Abuse</a></div>
+      </div>
+      <div class="ad-slot ad-center" data-ad="rectangle" hidden></div>
+      <div class="gd-sec gd-store" data-gsec="store">
+      <!-- Gamepasses: bought with Robux, the creator gets 70% -->
+      <div class="sec-head"><h3>Gamepasses</h3></div>
+      <div class="gd-passes" id="gd-passes"></div>
+      <form class="gd-badge-add" id="gd-pass-add" hidden>
+        <input id="gd-pass-name" maxlength="50" placeholder="New gamepass name" autocomplete="off">
+        <input id="gd-pass-desc" maxlength="200" placeholder="Description" autocomplete="off">
+        <label class="cl-price"><img src="img/robux/green.png" alt="R$"><input id="gd-pass-price" type="number" inputmode="numeric" min="1" max="1000000" step="1" value="25" aria-label="Price in Robux"></label>
+        <button class="btn green" type="submit">Add Gamepass</button>
+        <div class="hint" id="gd-pass-err"></div>
+      </form>
+      </div>
+      <div class="gd-sec" data-gsec="servers">
+      <!-- Private Servers: yours and your friends'; the owner picks who can join (friends, no one, anyone with the link) -->
+      <div class="sec-head gd-servers-head"><h3>Private Servers</h3></div>
+      <div class="ps-create">
+        <span>Play this game with friends and other people you invite.</span>
+        <button class="btn blue" type="button" id="ps-create-btn">Create Private Server</button>
+      </div>
+      <form class="ps-form" id="ps-form" hidden>
+        <input id="ps-name" maxlength="50" placeholder="Server name" autocomplete="off">
+        <div class="ps-access" id="ps-access"></div>
+        <div class="ps-form-btns"><button class="btn gray" type="button" id="ps-cancel">Cancel</button><button class="btn blue" type="submit">Create</button></div>
+        <div class="hint" id="ps-err"></div>
+      </form>
+      <div class="gd-servers ps-list" id="ps-list"></div>
+      <!-- Servers: the running servers of this game, who's on each, and Join -->
+      <div class="sec-head gd-servers-head"><h3>Servers</h3><button class="see-all" type="button" id="gd-servers-refresh">Refresh</button></div>
+      <div class="gd-servers" id="gd-servers"></div>
+      </div>
+      <div class="gd-sec on" data-gsec="about">
+      <!-- Badges (BadgeSort): the game's badges, which you have, how rare they are -->
+      <div class="sec-head gd-badges-head"><h3>Badges</h3></div>
+      <div class="gd-badges" id="gd-badges"></div>
+      <form class="gd-badge-add" id="gd-badge-add" hidden>
+        <input id="gd-badge-name" maxlength="50" placeholder="New badge name" autocomplete="off">
+        <input id="gd-badge-desc" maxlength="200" placeholder="Description" autocomplete="off">
+        <button class="btn green" type="submit">Add Badge</button>
+        <p class="gd-badge-help">Award it from a script: <code>game:GetService("BadgeService"):AwardBadge(player.UserId, id)</code> · Points: <code>game:GetService("PointsService"):AwardPoints(player.UserId, 10)</code></p>
+        <div class="hint" id="gd-badge-err"></div>
+      </form>
+      </div>
+    </div>
+  </main>
+  <!-- Website footer: Back To Top, the links, the trademark line; the Chat bar sits in the corner -->
+  <footer class="site-foot">
+    <a class="back-top" id="back-top" href="#" role="button">Back To Top</a>
+    <nav class="foot-links"><a data-href="#/404">About Us</a><a data-href="#/404">Jobs</a><a data-href="#/404">Blog</a><a data-href="#/404">Parents</a><a data-href="#/support">Help</a><a data-href="#/404">Terms</a><a data-href="#/404">Privacy</a></nav>
+    <p class="foot-legal">&copy;2018 Korone Corporation. Korone, the Korone logo, Robux, Bloxy, and Powering Imagination are among our registered and unregistered trademarks in the U.S. and other countries.</p>
+  </footer>
+  <a class="chat-bar" data-href="#/chat">Chat</a>
+</section>
+
+<!-- ---------- Console app (Xbox AppShell): drawn by shell.js ---------- -->
+<section id="shell" hidden></section>
+
+<!-- GameDetailMoreContextualMenu -->
+<div class="ctx" id="gd-menu" hidden><div class="ctx-box"></div></div>
+
+<!-- 3D view of a shirt, pants or accessory on a character -->
+<div class="p3d-modal" id="p3d-modal" hidden><div class="p3d-box"><div class="p3d-head"><b id="p3d-title"></b><button type="button" id="p3d-close" aria-label="Close">&times;</button></div><div class="p3d-view" id="p3d-view"></div></div></div>
+
+<!-- App: "Report User?" (CANCEL / REPORT) -->
+<div class="ru-dialog" id="ru-dialog" hidden><div class="ru-box" role="dialog" aria-modal="true"><p>Report User?</p><div><button type="button" id="ru-cancel">CANCEL</button><button type="button" id="ru-ok">REPORT</button></div></div></div>
+
+<!-- AlertWindow: purchase prompts -->
+<div class="alert" id="alert" hidden>
+  <div class="al-box" role="dialog" aria-modal="true">
+    <h3></h3>
+    <div class="al-msg"></div>
+    <div class="al-buttons"><button class="btn gray" type="button">Cancel</button><button class="btn green" type="button"></button></div>
+  </div>
+</div>
+
+<!-- Checkout: 1 payment type, 2 the order, 3 success -->
+<div class="pay" id="pay" hidden>
+  <div class="pay-box" role="dialog" aria-modal="true" aria-labelledby="pay-title">
+    <header class="pay-head"><h1 id="pay-title">Secure Payment</h1>
+      <svg class="pay-lock" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1.5v11h-13V10zm2 0h6V7a3 3 0 0 0-6 0z"/></svg>
+      <button class="pay-x" id="pay-x" type="button" aria-label="Close">&times;</button></header>
+    <ol class="pay-steps" id="pay-steps"></ol>
+    <div class="pay-body"><div class="pay-item" id="pay-item"></div><div class="pay-side" id="pay-side"></div></div>
+  </div>
+</div>
+
+<script type="module" src="boot.js"></script>
+<script type="module" src="pwa.js"></script>
+</body>
+</html>

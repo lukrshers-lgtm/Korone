@@ -1,0 +1,46 @@
+/* Game Settings dialog (js/studio-settings.js), on Studio and the Create page */
+.gsd { position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,.4); display: flex; align-items: center; justify-content: center; padding: 16px;
+  font: 14px 'Source Sans 3', 'Segoe UI', system-ui, sans-serif; color: #1c1c1c; }
+.gsd[hidden] { display: none !important; }
+.gsd-box { width: 460px; max-width: 100%; max-height: calc(100dvh - 32px); overflow: auto; background: #fff; border-radius: 3px; box-shadow: 0 8px 30px rgba(0,0,0,.3);
+  padding: 18px 20px 16px; display: flex; flex-direction: column; gap: 14px; text-align: left; }
+.gsd-box h2 { margin: 0; font-size: 19px; font-weight: 600; }
+.gsd button, .gsd input { font: inherit; }
+.gs-row { display: flex; align-items: center; gap: 12px; }
+.gs-row.col { flex-direction: column; align-items: stretch; gap: 6px; }
+.gs-label { color: #444; min-width: 90px; }
+.gs-field { display: flex; flex-direction: column; gap: 4px; color: #444; }
+.gs-field input { height: 34px; border: 1px solid #c2c2c2; border-radius: 2px; padding: 0 8px; font-size: 15px; color: #1c1c1c; background: #fff; }
+.gs-field input:focus { outline: 0; border-color: #1f8be0; }
+.gs-seg { display: flex; border: 1px solid #adadad; border-radius: 2px; overflow: hidden; }
+.gs-seg label { display: flex; cursor: pointer; margin: 0; }
+.gs-seg input { display: none; }
+.gs-seg span { padding: 7px 18px; background: #f4f4f4; color: #333; }
+.gs-seg input:checked + span { background: #1f8be0; color: #fff; font-weight: 600; }
+.gs-icon .gs-img, .gs-icon .gs-add { width: 96px; height: 96px; }
+.gs-thumbs { display: flex; flex-wrap: wrap; gap: 8px; }
+.gs-thumbs .gs-img, .gs-thumbs .gs-add { width: 128px; height: 72px; }
+.gs-img { position: relative; border: 1px solid #c2c2c2; background: #eee center / cover no-repeat; }
+.gs-img button { position: absolute; top: 3px; right: 3px; width: 24px; height: 24px; border: 0; border-radius: 50%; background: rgba(0,0,0,.6); color: #fff;
+  font-size: 15px; line-height: 24px; padding: 0; cursor: pointer; }
+.gs-add { border: 1px dashed #999; background: #fafafa; color: #1f8be0; font-size: 26px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.gs-add:hover { background: #e5f1fb; }
+.gs-add.busy { color: #999; font-size: 12px; pointer-events: none; }
+.gs-msg { margin: 0; min-height: 18px; color: #555; }
+.gs-msg.err { color: #d4342c; }
+.gs-buttons { display: flex; justify-content: flex-end; gap: 8px; }
+.gs-btn { height: 34px; min-width: 90px; padding: 0 16px; border: 1px solid #adadad; background: #f4f4f4; border-radius: 3px; cursor: pointer; color: #1c1c1c; }
+.gs-btn:hover { background: #e5f1fb; border-color: #7eb4ea; }
+.gs-btn.blue { background: #1f8be0; border-color: #1f8be0; color: #fff; font-weight: 600; }
+.gs-btn:disabled { opacity: .5; pointer-events: none; }
+.gs-check { display: flex; align-items: center; gap: 8px; color: #444; cursor: pointer; margin: 0; }
+.gs-check input { width: 16px; height: 16px; margin: 0; accent-color: #1f8be0; }
+.gs-btn.sm { height: 30px; min-width: 0; padding: 0 12px; font-size: 13px; }
+.gs-adds { display: flex; flex-wrap: wrap; gap: 6px; }
+.gs-yt { display: flex; gap: 6px; }
+.gs-yt input { flex: 1; min-width: 0; height: 30px; border: 1px solid #c2c2c2; border-radius: 2px; padding: 0 8px; font-size: 14px; }
+.gs-yt input:focus { outline: 0; border-color: #1f8be0; }
+.gs-yt[hidden] { display: none; }
+.gs-thumbs:empty { display: none; }
+.gs-img.video::after { content: ''; position: absolute; left: 50%; top: 50%; width: 30px; height: 21px; margin: -10px 0 0 -15px; border-radius: 6px; background: #e00 no-repeat center / 10px 10px
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 1l7 4-7 4z' fill='white'/%3E%3C/svg%3E"); pointer-events: none; }

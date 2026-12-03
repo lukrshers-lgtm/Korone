@@ -1,0 +1,63 @@
+/* ---------- Where to buy Roblox Cards (2018 /giftcards) ---------- */
+#page-giftcards { background: #fff; color: #393b3d; padding: 20px 24px 40px; }
+.wb-head { display: flex; align-items: flex-end; gap: 24px; border-bottom: 1px solid #e3e3e3; padding-bottom: 0; margin-bottom: 14px; }
+.wb-head h1 { flex: 1; align-self: flex-start; margin: 0; font-size: 40px; font-weight: 600; color: #393b3d; letter-spacing: -.5px; }
+.wb-cards { width: 300px; max-width: 34vw; height: auto; display: block; }
+.wb-redeem.btn-bcg { align-self: center; height: 46px; min-width: 190px; font-size: 24px; font-weight: 400; }
+
+.wb { display: grid; grid-template-columns: 238px minmax(0, 1fr); align-items: start; }
+.wb-countries { list-style: none; margin: 0; padding: 0; border-right: 1px solid #e3e3e3; min-height: 100%; }
+.wb-countries button {
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 6px 8px; border: 1px solid transparent; background: none;
+  font: inherit; font-size: 19px; color: #393b3d; cursor: pointer; text-align: left;
+}
+.wb-countries img { width: 38px; height: 26px; }
+.wb-countries .lit, .wb-countries button:is(:hover, .on) .off { display: none; }
+.wb-countries button:is(:hover, .on) .lit { display: block; }
+.wb-countries button.on { background: #f2f2f2; border-color: #d8d8d8; margin-right: -1px; width: calc(100% + 1px); }
+
+.wb-main { padding: 0 0 0 12px; min-width: 0; }
+.wb-month { display: flex; flex-direction: column; font-size: 20px; line-height: 1.45; margin: 0 0 24px; }
+.wb-month b { font-weight: 600; }
+.wb-month span { font-weight: 600; }
+.wb-month em { font-style: normal; color: #e2231a; }
+.wb-month small { font-size: 18px; color: #757575; }
+
+.wb-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 30px 20px; margin-bottom: 30px; }
+.wb-item { display: flex; gap: 20px; }
+.wb-thumb { flex: none; width: 160px; height: 166px; border: 1px solid #e3e3e3; display: grid; place-items: center; background: #fff; }
+.wb-thumb img { width: 140px; height: 140px; object-fit: contain; }
+.wb-item.soon .wb-thumb img { opacity: .4; }
+.wb-info { display: flex; flex-direction: column; min-width: 0; width: 180px; font-size: 16px; }
+.wb-info b { font-weight: 400; color: #00a2ff; line-height: 1.5; }
+.wb-info > span { line-height: 1.6; }
+.wb-at { margin-top: auto; padding: 10px 0 4px; border-bottom: 2px solid #393b3d; font-size: 19px; font-weight: 600; }
+.wb-store { height: 46px; display: flex; align-items: center; padding-top: 6px; }
+.wb-store img { max-width: 160px; max-height: 40px; }
+.wb-store i { font-style: normal; font-weight: 700; font-size: 21px; color: #191919; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wb-info a { font-size: 13px; color: #00a2ff; text-decoration: none; margin-top: 4px; }
+.wb-info a:hover { text-decoration: underline; }
+.wb-none { font-size: 18px; color: #757575; }
+
+.wb-buy { max-width: 420px; }
+
+@media (max-width: 860px) {
+  #page-giftcards { padding: 14px; }
+  .wb-head { flex-wrap: wrap; gap: 10px; }
+  .wb-head h1 { flex-basis: 100%; font-size: 28px; }
+  .wb-cards { width: 200px; }
+  .wb { grid-template-columns: 1fr; }
+  .wb-countries { display: flex; overflow-x: auto; border-right: 0; border-bottom: 1px solid #e3e3e3; margin-bottom: 14px; }
+  .wb-countries button { font-size: 16px; white-space: nowrap; }
+  .wb-countries button.on { margin: 0; width: 100%; }
+  .wb-main { padding: 0; }
+  .wb-items { grid-template-columns: 1fr; }
+  .wb-thumb { width: 120px; height: 126px; }
+  .wb-thumb img { width: 104px; height: 104px; }
+}
+
+body.dark #page-giftcards { background: #232527; color: #fff; }
+body.dark .wb-head h1, body.dark .wb-countries button, body.dark .wb-store i { color: #fff; }
+body.dark .wb-countries button.on { background: #393b3d; border-color: #555; }
+body.dark .wb-at { border-color: #fff; }
+body.dark .wb-head, body.dark .wb-countries { border-color: #444; }

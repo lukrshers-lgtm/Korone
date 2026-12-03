@@ -1,0 +1,58 @@
+/* ---------- Create tabs, Developer Exchange ---------- */
+.cr-tabs { display: flex; gap: 2px; margin: 14px 0 12px; border-bottom: 1px solid #c3c3c3; }
+.cr-tabs button { padding: 8px 14px; font-size: 15px; font-weight: 600; color: #393b3d; background: #e3e3e3; border: 1px solid #c3c3c3; border-bottom: 0; border-radius: 3px 3px 0 0; }
+.cr-tabs button.on { background: #fff; color: #191919; margin-bottom: -1px; padding-bottom: 9px; }
+.app .cr-tabs { margin-left: 15px; margin-right: 15px; }
+.devex { display: flex; flex-direction: column; gap: 12px; }
+.devex[hidden] { display: none; }
+.app .devex { padding: 0 15px; }
+.dx-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.dx-stats div { background: #fff; border-radius: 3px; box-shadow: 0 1px 2px rgba(25,25,25,.2); padding: 12px; display: flex; flex-direction: column; gap: 4px; }
+.dx-stats span { font-size: 13px; color: #757575; }
+.dx-stats b { font-size: 20px; color: #02b757; display: flex; align-items: center; gap: 4px; }
+.dx-rules { font-size: 14px; color: #393b3d; line-height: 1.4; }
+.dx-form { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.dx-form .cl-price { width: 160px; }
+.dx-form .btn { margin: 0; height: 38px; padding: 0 16px; }
+.dx-form .hint { flex-basis: 100%; }
+.dx-gets { font-weight: 600; color: #393b3d; }
+.dx-h { font-size: 18px; margin-top: 6px; }
+.dx-list { display: flex; flex-direction: column; gap: 6px; }
+.dx-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; background: #fff; border-radius: 3px; padding: 8px 12px; font-size: 15px; box-shadow: 0 1px 2px rgba(25,25,25,.15); }
+.dx-row span { display: flex; align-items: center; gap: 4px; }
+.dx-row i { font-style: normal; font-size: 13px; color: #757575; }
+.dx-row.pending i { color: #f68802; }
+.dx-row.paid i { color: #02b757; }
+
+/* Admin: the creator's websim profile */
+.dx-who { display: inline-flex; align-items: center; gap: 8px; color: inherit; text-decoration: none; }
+.dx-who img { width: 28px; height: 28px; border-radius: 50%; background: #d8d8d8; }
+.dx-who:hover b { text-decoration: underline; }
+.dx-send { margin: 8px 0 2px; font-size: 16px; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.dx-admin.paid, .dx-admin.declined { opacity: .6; }
+
+/* ---------- Game Store: gamepasses ---------- */
+.gd-passes { display: flex; flex-direction: column; gap: 8px; }
+.gd-pass { display: flex; align-items: center; gap: 12px; padding: 10px; background: #fff; border-radius: 3px; box-shadow: 0 1px 2px rgba(25,25,25,.2); }
+.gp-icon { width: 56px; height: 56px; flex: none; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: #fff; background: linear-gradient(135deg, #00a2ff, #02b757); }
+.gp-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.gp-info b { font-size: 16px; color: #191919; }
+.gp-info p { font-size: 14px; color: #393b3d; }
+.gp-info p:empty { display: none; }
+.gp-price { display: flex; align-items: center; gap: 4px; color: #02b757; font-weight: 600; }
+.gp-btns { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.gp-btns .btn { margin: 0; height: 34px; padding: 0 18px; }
+#gd-pass-add .cl-price { width: 120px; }
+
+/* ---------- Daily rewards ---------- */
+.dr-days { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 4px; }
+.dr-day { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 4px; border: 1px solid #d8d8d8; border-radius: 4px; font-weight: 600; color: #02b757; }
+.dr-day small { color: #757575; font-size: 12px; font-weight: 400; }
+.dr-day:last-child { grid-column: span 2; }
+.dr-day.got { opacity: .45; }
+.dr-day.now { border-color: #02b757; background: rgba(2,183,87,.1); }
+
+body.dark :is(.dx-stats div, .dx-row, .gd-pass, .cr-tabs button.on) { background: #393b3d; }
+body.dark :is(.cr-tabs button) { background: #2a2b2d; color: #bdbebe; border-color: #656668; }
+body.dark :is(.dx-rules, .dx-gets, .gp-info p) { color: #bdbebe; }
+body.dark .gp-info b, body.dark .cr-tabs button.on { color: #fff; }

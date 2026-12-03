@@ -1,0 +1,143 @@
+/* ---------- Groups (website: roblox.com/my/groups 2018 — your groups on the left, the group, Controls on the right) ---------- */
+.gr-layout { display: grid; grid-template-columns: 170px minmax(0, 1fr) 160px; gap: 12px; align-items: start; }
+.gr-side { background: #e3e3e3; border-radius: 3px; padding: 8px; display: flex; flex-direction: column; gap: 8px; }
+.gr-create-btn { height: 52px; font-size: 22px; font-weight: 400; }
+.gr-mine { display: flex; flex-direction: column; gap: 2px; max-height: 640px; overflow-y: auto; }
+.gr-mine-item { position: relative; display: flex; align-items: center; gap: 6px; padding: 6px 4px 6px 12px; font-size: 12px; font-weight: 600; color: #191919; border-radius: 2px; }
+.gr-mine-item:hover { background: rgba(255,255,255,.5); }
+.gr-mine-item img { width: 54px; height: 54px; flex: none; background: #fff; object-fit: cover; }
+.gr-mine-item span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.gr-mine-item.on::before { content: ""; position: absolute; left: 0; top: 50%; margin-top: -6px; border: 6px solid transparent; border-left-color: #e2231a; }
+
+.gr-search { display: flex; gap: 6px; padding: 6px 10px; margin-bottom: 12px; background: #e3e3e3; border-radius: 3px; }
+.gr-search input { flex: 1; min-width: 0; height: 28px; padding: 0 8px; border: 1px solid #b8b8b8; border-radius: 2px; font: inherit; font-size: 15px; background: #fff; }
+.gr-search .btn { height: 28px; padding: 0 12px; font-size: 14px; }
+
+.gr-page, .gr-create, .gr-rows { background: #fff; border-radius: 3px; box-shadow: 0 1px 4px rgba(25,25,25,.15); }
+.gr-page { padding: 16px; }
+.gr-top { display: flex; gap: 20px; }
+.gr-left { width: 180px; flex: none; display: flex; flex-direction: column; gap: 14px; }
+.gr-emblem { width: 150px; height: 150px; object-fit: cover; background: #f2f2f2; border-radius: 3px; align-self: center; }
+.gr-meta { font-size: 14px; color: #757575; line-height: 1.6; }
+.gr-meta b { font-weight: 400; color: #191919; }
+.gr-rank { margin-top: 6px; }
+.gr-about { flex: 1; min-width: 0; }
+.gr-name { font-size: 30px; font-weight: 400; line-height: 1.15; margin: 0 0 12px; overflow-wrap: anywhere; }
+.gr-desc { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; line-height: 1.5; color: #191919; }
+.gr-link { color: #00a2ff; cursor: pointer; }
+.gr-link:hover { text-decoration: underline; }
+.gr-shout-wrap { margin-top: 18px; }
+.gr-bubble { position: relative; display: inline-block; max-width: 100%; padding: 8px 12px; background: #fff7cc; border: 1px solid #e6c64a; font-size: 15px; overflow-wrap: anywhere; white-space: pre-wrap; }
+.gr-bubble::after { content: ""; position: absolute; left: 16px; bottom: -12px; border: 6px solid transparent; border-top-color: #e6c64a; border-left-color: #e6c64a; }
+.gr-shout-foot { display: flex; align-items: baseline; gap: 6px; margin: 12px 0 0 40px; font-size: 15px; }
+.gr-shout-foot time, .gr-wall-body time, .gr-shout-body time { font-size: 11px; color: #9e9e9e; }
+.gr-post { display: flex; gap: 8px; margin: 10px 0; flex-wrap: wrap; }
+.gr-post input { flex: 1; min-width: 0; height: 34px; padding: 0 10px; border: 1px solid #b8b8b8; border-radius: 3px; font: inherit; font-size: 15px; }
+.gr-post .btn { height: 34px; padding: 0 14px; font-size: 15px; }
+.gr-post-err { width: 100%; color: #d86868; font-size: 13px; }
+
+.gr-tabs { display: flex; gap: 2px; margin: 22px -16px 0; padding: 0 16px; border-bottom: 1px solid #e3e3e3; }
+.gr-tabs button { padding: 10px 14px; font-size: 17px; font-weight: 600; color: #393b3d; background: #e3e3e3; border-radius: 3px 3px 0 0; }
+.gr-tabs button.on { background: #fff; box-shadow: 0 0 0 1px #e3e3e3; }
+.gr-panels { padding-top: 14px; }
+.gr-members { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 14px 8px; }
+.gr-member { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; color: #191919; min-width: 0; }
+.gr-member b { font-size: 13px; font-weight: 600; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gr-member span:last-child { font-size: 12px; color: #757575; }
+.gr-member .gr-head { width: 72px; height: 72px; }
+.gr-head { width: 48px; height: 48px; flex: none; border-radius: 50%; background: #d4d4d4; overflow: hidden; display: grid; place-items: center; }
+.gr-head img { width: 100%; height: 100%; object-fit: cover; }
+.gr-wall-post { display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid #e3e3e3; position: relative; }
+.gr-wall-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.gr-wall-body p, .gr-shout-body p { font-size: 15px; overflow-wrap: anywhere; white-space: pre-wrap; }
+.gr-del { position: absolute; right: 0; top: 12px; font-size: 12px; color: #d86868; }
+.gr-del:hover { text-decoration: underline; }
+.gr-empty { padding: 16px; color: #757575; font-size: 15px; }
+
+.gr-right { display: flex; flex-direction: column; gap: 12px; }
+.gr-controls { background: #fff; border-radius: 3px; box-shadow: 0 1px 4px rgba(25,25,25,.15); padding: 10px; }
+.gr-controls h3 { font-size: 20px; font-weight: 600; margin: 0 0 8px; }
+.gr-controls[hidden] { display: none; }
+#gr-control-btns { display: flex; flex-direction: column; gap: 6px; }
+#gr-control-btns .btn { height: 30px; font-size: 14px; padding: 0 8px; }
+
+/* The list of groups and search results */
+.gr-sec-title { font-size: 20px; font-weight: 400; margin: 4px 0 8px; }
+.gr-rows { display: flex; flex-direction: column; margin-bottom: 18px; }
+.gr-row { display: flex; align-items: center; gap: 12px; padding: 10px 12px; color: #191919; }
+.gr-row + .gr-row { border-top: 1px solid #e3e3e3; }
+.gr-row:hover { background: #f7f7f7; }
+.gr-row img { width: 60px; height: 60px; object-fit: cover; background: #f2f2f2; border-radius: 2px; flex: none; }
+.gr-row-info { display: flex; flex-direction: column; min-width: 0; }
+.gr-row-info b { font-size: 16px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gr-row-info span { font-size: 13px; color: #757575; }
+
+/* Create a Group */
+.gr-create { padding: 20px; display: flex; flex-direction: column; gap: 14px; max-width: 560px; }
+.gr-create-title { font-size: 28px; font-weight: 400; }
+.gr-field { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600; color: #393b3d; }
+.gr-field input, .gr-field textarea { font: inherit; font-weight: 400; font-size: 15px; padding: 7px 10px; border: 1px solid #b8b8b8; border-radius: 3px; resize: vertical; }
+.gr-emblem-pick { width: 150px; height: 150px; display: grid; place-items: center; border: 2px dashed #b8b8b8; border-radius: 3px; cursor: pointer; position: relative; overflow: hidden; color: #757575; }
+.gr-emblem-pick img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.gr-emblem-pick i { font-style: normal; font-weight: 400; }
+.gr-buy { align-self: flex-start; height: 40px; padding: 0 22px; font-size: 17px; display: inline-flex; align-items: center; gap: 4px; }
+.gr-buy .rbx-ic { width: 16px; height: 16px; filter: brightness(10); }
+
+@media (max-width: 860px) {
+  .gr-layout { grid-template-columns: 150px minmax(0, 1fr); }
+  .gr-right { grid-column: 2; }
+  .gr-top { flex-direction: column; }
+}
+
+/* ---------- Groups in the app (phone + tablet): a list, then the 2018 app's group page ---------- */
+.app #page-groups { padding: 0 0 20px; }
+.app .gr-layout { display: block; }
+.app .gr-side, .app .gr-right { display: none; }
+.app .gr-search { margin: 12px; }
+.app .gr-sec-title { margin: 12px 12px 6px; }
+.app .gr-rows { border-radius: 0; }
+.app .gr-create { margin: 12px; max-width: none; }
+.app .gr-page { padding: 0; border-radius: 0; box-shadow: none; background: none; }
+.app .gr-search:has(+ #gr-body .gr-page) { display: none; }
+.gr-app-head { background: #fff; padding: 14px 16px 0; text-align: left; }
+.gr-app-head .gr-name { font-size: 26px; margin: 0; }
+.gr-by { font-size: 17px; color: #9e9e9e; margin-bottom: 18px; }
+.gr-app-head .gr-emblem { display: block; width: 200px; height: 200px; margin: 0 auto 24px; }
+.gr-stats { display: flex; border-top: 0; padding-bottom: 16px; }
+.gr-stats div { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.gr-stats div + div { border-left: 1px solid #e3e3e3; }
+.gr-stats span { font-size: 16px; color: #9e9e9e; }
+.gr-stats b { font-size: 20px; font-weight: 400; color: #191919; }
+.gr-app-btns { display: flex; gap: 8px; padding-bottom: 16px; }
+.gr-app-btns .btn { flex: 1; height: 38px; font-size: 16px; }
+.app .gr-tabs { margin: 14px 0 0; padding: 0; background: #fff; border: 0; gap: 0; }
+.app .gr-tabs button { flex: 1; background: none; border-radius: 0; box-shadow: none; font-size: 19px; font-weight: 400; color: #191919; padding: 12px 0; border-bottom: 4px solid transparent; }
+.app .gr-tabs button.on { border-bottom-color: #00a2ff; }
+.app .gr-panels { padding: 0; }
+.app .gr-panels > div { background: #fff; }
+.app .gr-members { padding: 14px 12px; }
+.app .gr-wall { padding: 0 12px; }
+.app .gr-wall .gr-post { margin: 12px 0; }
+.gr-about-title { font-size: 22px; font-weight: 400; color: #191919; padding: 14px 16px; background: #e3e3e3; }
+.app .gr-about .gr-shout-wrap { margin: 0; padding: 14px 16px; }
+.app .gr-about .gr-desc { padding: 14px 16px; }
+.gr-shout { display: flex; gap: 14px; }
+.app .gr-shout .gr-head { width: 56px; height: 56px; }
+.gr-shout-body { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.gr-shout-body .gr-link { font-size: 17px; }
+.gr-shout-body p { font-size: 17px; line-height: 1.4; }
+.gr-shout-body time { font-size: 14px; }
+
+/* Dark theme */
+body.dark .gr-side, body.dark .gr-search { background: #393b3d; }
+body.dark .gr-mine-item, body.dark .gr-member, body.dark .gr-row, body.dark .gr-desc, body.dark .gr-stats b, body.dark .gr-about-title { color: #fff; }
+body.dark :is(.gr-page, .gr-create, .gr-rows, .gr-controls, .gr-app-head, .app .gr-tabs, .app .gr-panels > div) { background: #393b3d; box-shadow: none; }
+body.dark .gr-about-title { background: #232527; }
+body.dark .gr-tabs button { background: #232527; color: #fff; }
+body.dark .gr-tabs button.on { background: #393b3d; box-shadow: none; }
+body.dark .app .gr-tabs button { background: none; }
+body.dark :is(.gr-search input, .gr-post input, .gr-field input, .gr-field textarea) { background: #232527; color: #fff; border-color: #656668; }
+body.dark .gr-row:hover, body.dark .gr-mine-item:hover { background: rgba(255,255,255,.06); }
+body.dark :is(.gr-row + .gr-row, .gr-wall-post, .gr-tabs) { border-color: #656668; }
+body.dark .gr-bubble { color: #191919; }
+:is(.gr-search, .gr-post, #gr-control-btns, .gr-side, .gr-create, .gr-app-btns) .btn { margin-top: 0; }

@@ -1,0 +1,32 @@
+/* Corner notifications (NotificationScript2), shared by the app and games */
+#notifications {
+  /* NotificationScript2: NotificationFrame is 200 wide, 4px from the right, from 50% to 92% of the screen,
+     and fills up from its bottom - so in games the stack sits low in the corner, over the jump button */
+  position: fixed; right: 4px; bottom: 8%; z-index: 60; width: 200px; max-height: 42%; justify-content: flex-end;
+  display: flex; flex-direction: column; gap: 4px; pointer-events: none;
+  font-family: 'Source Sans 3', 'Source Sans Pro', sans-serif;
+}
+/* Only the Accept / Decline buttons take taps, so the jump button under a notification still works */
+.notif {
+  pointer-events: none; background: rgba(25, 25, 25, .55); color: #f7f7f7;
+  transform: translateX(calc(100% + 8px)); transition: transform .35s cubic-bezier(.45, 0, .55, 1);
+}
+.notif.in { transform: none; }
+.notif-main { display: flex; align-items: center; gap: 10px; min-height: 64px; padding: 6px 10px 6px 8px; }
+.notif-main img { width: 48px; height: 48px; flex-shrink: 0; object-fit: contain; }
+.notif-main img.round { border-radius: 50%; background: rgba(255, 255, 255, .15); object-fit: cover; }
+.notif-text { display: flex; flex-direction: column; min-width: 0; }
+.notif-text b { font-size: 17px; font-weight: 700; line-height: 1.15; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.notif-text span { font-size: 14px; color: #ebebeb; line-height: 1.2; }
+/* Accept / Decline: two halves under the message, 2px apart */
+.notif-buttons { pointer-events: auto; display: flex; gap: 2px; border-top: 2px solid transparent; }
+.notif-buttons button {
+  flex: 1; height: 40px; background: rgba(0, 0, 0, .35); color: #fff; border: 0; cursor: pointer;
+  font: 700 16px 'Source Sans 3', 'Source Sans Pro', sans-serif;
+}
+.notif-buttons button:hover, .notif-buttons button:active { background: rgba(255, 255, 255, .18); }
+/* The app: above the bottom tab bar */
+body.app #notifications { bottom: calc(64px + env(safe-area-inset-bottom)); }
+body.pc #notifications { bottom: 20px; right: 12px; }
+.notif-main img[src$="details.png"] { filter: brightness(0) invert(1); padding: 8px; }
+body.app .notif, body.pc .notif { background: rgba(25, 25, 25, .78); }

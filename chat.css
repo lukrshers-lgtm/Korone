@@ -1,0 +1,126 @@
+/* ---------- Chat on the website (2018 chat window): blue title bars, gray conversation, the
+   timestamp pill, blue bubbles for you and white for them, "Send a message" across the bottom;
+   the gear opens Chat Details (Members, "..." -> View Profile / Report -> Continue to report?) ---------- */
+.convo-tool, .convo-details, .app-chat-gear { display: none; }
+
+.pc .chat-app { border-radius: 0; box-shadow: 0 1px 4px rgba(25,25,25,.2); }
+.pc .hub-head { height: 40px; padding: 0 10px 0 12px; background: #00a2ff; border: 0; color: #fff; }
+.pc .hub-head h2 { font-size: 16px; font-weight: 600; }
+.pc #create-chat { width: 26px; height: 26px; background: transparent; border: 2px solid #fff; }
+.pc #create-chat svg { width: 14px; height: 14px; }
+.pc #create-chat:hover { background: rgba(255,255,255,.2); }
+.pc .convo-item { padding: 8px 12px; }
+.pc .convo-item.on { background: #f2f2f2; box-shadow: inset 3px 0 #00a2ff; }
+.pc .ci-top b { font-size: 15px; }
+
+.pc .convo-head { height: 40px; padding: 0 6px 0 12px; gap: 6px; background: #00a2ff; color: #fff; border: 0; font-size: 16px; }
+.pc #convo-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pc #convo-device { flex: 1; color: rgba(255,255,255,.85); }
+.pc #convo-device .device { color: #fff; }
+.pc #convo-device .in-game { color: #fff; }
+.pc .convo-back { color: #fff; width: 24px; height: 24px; }
+.pc .convo-tool { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 3px; color: #fff; }
+.pc .convo-tool:hover, .pc .convo-tool.on { background: rgba(255,255,255,.2); }
+.pc .convo-tool svg { width: 20px; height: 20px; fill: #fff; }
+.pc .convo-close svg { fill: none; stroke: #fff; stroke-width: 2.4; }
+
+.pc #convo-msgs { background: #f5f5f5; padding: 10px 12px; gap: 4px; }
+.pc #convo-msgs .msg { padding: 5px 9px; border-radius: 8px; font-size: 15px; background: #fff; color: #191919; box-shadow: 0 0 0 1px #e3e3e3; }
+.pc #convo-msgs .msg.me { background: #00a2ff; color: #fff; box-shadow: none; }
+.pc #convo-msgs .msg.msg-game { box-shadow: none; }
+.pc .msg-row.first { margin-top: 4px; }
+.pc .chat-time { padding: 14px 0 8px; }
+.pc .chat-time span { background: #e3e3e3; color: #757575; font-size: 12px; padding: 3px 6px; }
+.pc #convo-form { padding: 0; border-top: 1px solid #e3e3e3; background: #fff; }
+.pc #convo-input { height: 44px; border: 0; border-radius: 0; padding: 0 12px; font-size: 15px; }
+.pc #convo-input:focus { box-shadow: none; }
+.pc #convo-input::placeholder { color: #b8b8b8; }
+.pc #convo-form .convo-send { display: none; }
+
+/* Chat Details: over the conversation */
+.pc .convo-details { display: flex; flex-direction: column; position: absolute; inset: 0; z-index: 3; background: #f2f2f2; }
+.pc .convo-details[hidden] { display: none; }
+.cd-head { display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 6px; background: #00a2ff; color: #fff; font-size: 16px; }
+.cd-head b { flex: 1; font-weight: 600; }
+.cd-back, .cd-x { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 3px; }
+.cd-back:hover, .cd-x:hover { background: rgba(255,255,255,.2); }
+.cd-head svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 2.4; }
+.cd-label { padding: 12px 12px 6px; font-size: 13px; color: #757575; }
+.cd-row { position: relative; display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 12px; background: #fff; text-align: left; border-bottom: 1px solid #e3e3e3; }
+.cd-add { color: #393b3d; font-size: 15px; }
+.cd-add i { width: 32px; height: 32px; border: 1.5px solid #00a2ff; border-radius: 50%; display: grid; place-items: center; color: #00a2ff; font-style: normal; font-size: 24px; line-height: 1; }
+.cd-add:hover:not(:disabled) { background: #f9f9f9; }
+.cd-member img { width: 40px; height: 40px; border-radius: 50%; background: #e3e3e3; margin: 0; }
+.cd-member > div { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.2; }
+.cd-member b { font-weight: 400; font-size: 15px; color: #191919; }
+.cd-member small { font-size: 12px; color: #757575; }
+.cd-more { padding: 4px 8px; font-size: 18px; font-weight: 700; letter-spacing: 1px; color: #757575; border-radius: 3px; }
+.cd-more:hover { background: #f2f2f2; }
+.cd-menu { position: absolute; right: 8px; bottom: calc(100% - 6px); z-index: 2; display: flex; flex-direction: column; min-width: 130px; background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.25); border-radius: 2px; }
+.cd-menu[hidden] { display: none; }
+.cd-menu button { padding: 9px 14px; text-align: left; font-size: 15px; color: #393b3d; }
+.cd-menu button:hover { background: #f2f2f2; }
+.cd-confirm { position: absolute; inset: 40px 0 0; display: flex; flex-direction: column; background: #fff; }
+.cd-confirm[hidden] { display: none; }
+.cd-confirm p { flex: 1; display: grid; place-items: center; font-size: 15px; color: #393b3d; }
+.cd-confirm div { display: flex; gap: 10px; padding: 10px; background: #f2f2f2; }
+.cd-confirm .btn { flex: 1; margin: 0; height: 36px; font-size: 16px; }
+.cd-confirm .btn.gray { background: #fff; border: 1px solid #b8b8b8; color: #393b3d; }
+.cd-red { background: #e06666; border-color: #e06666; color: #fff; }
+.cd-red:hover { background: #e88484; border-color: #e88484; }
+
+body.dark.pc #convo-msgs { background: #232527; }
+body.dark.pc #convo-msgs .msg { background: #393b3d; color: #fff; box-shadow: none; }
+body.dark.pc #convo-msgs .msg.me { background: #00a2ff; }
+body.dark.pc .chat-time span { background: #393b3d; color: #bdbebe; }
+body.dark.pc #convo-form, body.dark.pc #convo-input { background: #393b3d; color: #fff; }
+body.dark.pc .convo-details { background: #232527; }
+body.dark.pc .cd-row, body.dark.pc .cd-menu, body.dark.pc .cd-confirm { background: #393b3d; border-color: #656668; }
+body.dark.pc .cd-member b, body.dark.pc .cd-add, body.dark.pc .cd-menu button, body.dark.pc .cd-confirm p { color: #fff; }
+body.dark.pc .cd-menu button:hover, body.dark.pc .cd-more:hover { background: #232527; }
+body.dark.pc .cd-confirm div { background: #232527; }
+
+/* ---------- Chat in the app: the gear in the title bar, light blue bubbles for you on gray,
+   a plain timestamp, a flat white "Send a message" bar ---------- */
+.app .app-chat-gear { display: grid; }
+.app .app-chat-gear[hidden] { display: none; }
+.app-chat-gear svg { width: 24px; height: 24px; fill: #fff; }
+.app .app-icons:has(#app-chat-gear:not([hidden])) .app-icon:not(#app-chat-gear) { display: none; }
+.app-chat-menu {
+  position: absolute; right: 6px; top: calc(env(safe-area-inset-top) + 4px); z-index: 20; display: flex; flex-direction: column;
+  min-width: 190px; padding: 6px 0; background: #fff; border-radius: 2px; box-shadow: 0 2px 10px rgba(0,0,0,.3);
+}
+.app-chat-menu[hidden] { display: none; }
+.app-chat-menu button { padding: 13px 18px; text-align: left; font-size: 17px; color: #191919; }
+.app-chat-menu button:active { background: #e3e3e3; }
+
+.app #convo-msgs { background: #e4e4e4; }
+.app #convo-msgs .msg { box-shadow: none; }
+.app #convo-msgs .msg.me { background: #a8e1ff; color: #191919; }
+.app #convo-msgs .msg.me.tail::before { background: #a8e1ff; }
+.app .chat-time { padding: 18px 0 8px; }
+.app .chat-time span { background: none; padding: 0; color: #9a9a9a; font-size: 13px; }
+.app #convo-form { padding: 4px 8px 4px 0; border-top: 0; box-shadow: 0 -1px 0 #d6d6d6; }
+.app #convo-input { border: 0; border-radius: 0; height: 44px; padding: 0 14px; font-size: 17px; }
+.app #convo-input:focus { box-shadow: none; }
+.app #convo-input::placeholder { color: #b8b8b8; }
+
+/* App: "Report User?" (Android-style dialog) */
+.ru-dialog { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; background: rgba(0,0,0,.5); padding: 20px; }
+.ru-dialog[hidden] { display: none; }
+.ru-box { width: min(340px, 100%); padding: 22px 24px 10px; background: #fff; border-radius: 2px; box-shadow: 0 6px 24px rgba(0,0,0,.35); }
+.ru-box p { font-size: 17px; color: #191919; margin-bottom: 22px; }
+.ru-box div { display: flex; justify-content: flex-end; gap: 6px; }
+.ru-box button { padding: 10px 10px; font-size: 16px; font-weight: 600; color: #191919; letter-spacing: .3px; }
+.ru-box button:active { background: #e3e3e3; }
+
+body.dark.app #convo-msgs { background: #232527; }
+body.dark.app #convo-msgs .msg.me { background: #00a2ff; color: #fff; }
+body.dark.app #convo-msgs .msg.me.tail::before { background: #00a2ff; }
+body.dark .app-chat-menu, body.dark .ru-box { background: #393b3d; }
+body.dark .app-chat-menu button, body.dark .ru-box p, body.dark .ru-box button { color: #fff; }
+body.dark.app #convo-input { background: #393b3d; color: #fff; }
+
+/* Dark theme: keep your own bubbles blue (theme-dark.css grays every bubble) */
+body.dark #site #convo-msgs .msg.me { background: #00a2ff; color: #fff; }
+body.dark.pc #site #convo-msgs .msg:not(.me):not(.msg-game) { background: #393b3d; color: #fff; }

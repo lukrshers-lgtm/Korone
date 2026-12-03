@@ -1,0 +1,35 @@
+/* ErrorPrompt.lua: Constants FLINT #393b3d, PUMICE #bdbebe, SLATE #232527; 320-400px wide;
+   50px title frame, 20px padding, 36px buttons; opens with a 0.15s Quint scale */
+#error-prompt-overlay {
+  position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center;
+  background: rgba(0,0,0,0); transition: background .15s; font-family: 'Source Sans 3', 'Source Sans Pro', sans-serif;
+}
+#error-prompt-overlay.open { background: rgba(0,0,0,.3); }
+.error-prompt {
+  width: clamp(320px, calc(100vw - 40px), 400px); background: #393b3d; color: #fff;
+  transform: scale(0); transition: transform .15s cubic-bezier(.86,0,.07,1);
+}
+#error-prompt-overlay.open .error-prompt { transform: scale(1); }
+.ep-title { height: 50px; display: grid; place-items: center; font-size: 25px; font-weight: 600; }
+.ep-line { height: 1px; margin: 0 20px; background: #bdbebe; }
+.ep-area { padding: 20px; display: flex; flex-direction: column; gap: 20px; }
+.ep-msg { margin: 0; color: #bdbebe; font-size: 20px; line-height: 1.2; text-align: center; white-space: pre-line; overflow-wrap: anywhere; }
+.ep-buttons { display: flex; gap: 10px; }
+.ep-btn {
+  flex: 1; height: 36px; border: 0; cursor: pointer; font: inherit; font-size: 20px;
+  border-image: url(img/ui/error-prompt/PrimaryButton@2x.png) 16 fill / 8px; background: none;
+  color: #bdbebe; filter: brightness(.74);
+}
+.ep-btn.primary { color: #232527; filter: none; }
+.ep-btn:active { opacity: .85; }
+/* Rules: the same prompt, the list left-aligned */
+.error-prompt.rules { width: clamp(320px, calc(100vw - 40px), 440px); }
+.error-prompt.rules .ep-msg { text-align: left; font-size: 18px; line-height: 1.35; max-height: 60vh; overflow-y: auto; }
+
+/* Mid era disconnect: a red bar at the top, white bold text, the game still running under it */
+#mid-bar {
+  position: fixed; z-index: 900; top: 8px; left: 50%; transform: translateX(-50%);
+  width: min(84vw, 760px); min-height: 52px; padding: 16px 20px; display: grid; place-items: center;
+  background: rgba(255, 70, 70, .95); color: #fff; text-align: center;
+  font: 700 14px/1.3 'Source Sans 3', 'Source Sans Pro', sans-serif; pointer-events: none;
+}

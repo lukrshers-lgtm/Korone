@@ -1,0 +1,165 @@
+/* ---------- 2018 website chrome: top bar, side menu, footer, Chat bar ---------- */
+.nav { height: 40px; gap: 0; padding: 0 12px 0 0; }
+.nav-menu-btn { width: 48px; height: 40px; display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 0 13px; flex-shrink: 0; }
+.nav-menu-btn i { display: block; height: 3px; border-radius: 1px; background: #fff; }
+.nav-menu-btn:hover, .nav-menu-btn.on { background: rgba(0,0,0,.15); }
+.nav-logo { width: 30px; height: 30px; display: grid; place-items: center; margin: 0 28px 0 8px; flex-shrink: 0; }
+.nav-logo img { display: block; width: 28px; height: 28px; object-fit: contain; }
+.nav-link { font-size: 17px; font-weight: 400; padding: 0 22px 0 0; margin-right: 28px; white-space: nowrap; }
+.nav-link:hover { background: none; color: #fff; text-decoration: underline; flex: none; height: auto; padding: 0 22px 0 0; display: inline; border-radius: 0; }
+.nav-search { flex: 1 1 300px; max-width: 330px; height: 28px; padding: 0 6px 0 10px; margin: 0 24px 0 6px; border-radius: 2px; }
+.nav-search input { font-size: 15px; }
+.nav-user { gap: 18px; font-weight: 400; font-size: 13px; }
+.nav-who { white-space: nowrap; display: flex; align-items: center; gap: 4px; }
+.nav .age { padding: 0; background: none; font-size: 13px; }
+.nav-icon img, .nav-robux img { width: 26px; height: 26px; display: block; }
+.nav-robux { gap: 8px; font-weight: 400; font-size: 15px; }
+#gear svg { width: 26px; height: 26px; }
+@media (max-width: 1000px) { .nav-link { margin-right: 12px; padding-right: 0; } .nav-logo { margin-right: 16px; } .nav-who { display: none; } }
+@media (max-width: 760px) { .nav-link[data-nav="create"], .nav-link[data-nav="robux"] { display: none; } }
+
+/* Side menu: under the top bar on the left; the page moves over while it's open on wide windows */
+.side-menu {
+  position: fixed; left: 0; top: 40px; bottom: 0; z-index: 6; width: 176px; padding: 6px 0 12px; overflow-y: auto;
+  background: #fff; box-shadow: 1px 0 3px rgba(25,25,25,.18); transform: translateX(-100%); transition: transform .2s ease-out;
+  display: flex; flex-direction: column;
+}
+.side-open .side-menu { transform: none; }
+.sm-name { margin: 6px 12px 8px; padding-bottom: 10px; border-bottom: 1px solid #b8b8b8; font-size: 16px; color: #191919; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.side-menu a:not(.btn) { display: flex; align-items: center; gap: 12px; height: 36px; padding: 0 12px; font-size: 15px; color: #191919; }
+.side-menu a:not(.btn):hover, .side-menu a.on { background: #f2f2f2; }
+.side-menu a img, .side-menu a svg { width: 24px; height: 24px; flex-shrink: 0; object-fit: contain; }
+.side-menu a svg { fill: none; stroke: #191919; stroke-width: 1.6; }
+.side-menu .sm-upgrade { display: grid; place-items: center; margin: 14px 12px 0; height: 38px; font-size: 16px; font-weight: 400; }
+@media (min-width: 1101px) { .side-open main, .side-open .site-foot { margin-left: max(176px, calc((100% - 970px) / 2)); } }
+.app .side-menu, .app .site-foot, .app .chat-bar { display: none; }
+
+/* Footer */
+.site-foot { max-width: 970px; margin: 0 auto; padding: 0 16px 70px; text-align: center; }
+.back-top { display: inline-block; margin: 6px 0 22px; color: #00a2ff; font-size: 13px; }
+.back-top:hover { text-decoration: underline; }
+.foot-links { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; padding: 22px 0; border-top: 1px solid #e3e3e3; border-bottom: 1px solid #e3e3e3; }
+.foot-links a { font-size: 20px; font-weight: 300; color: #757575; }
+.foot-links a:hover { color: #191919; }
+.foot-legal { margin-top: 16px; font-size: 12px; color: #b8b8b8; line-height: 1.5; }
+.chat-page .site-foot, .avatar-page .site-foot { display: none; }
+
+/* The Chat bar in the bottom right corner */
+.chat-bar {
+  position: fixed; right: 0; bottom: 0; z-index: 7; width: 270px; height: 34px; padding: 0 14px; display: flex; align-items: center;
+  background: #795548; color: #fff; font-size: 15px; border-radius: 3px 3px 0 0; box-shadow: 0 -1px 4px rgba(0,0,0,.2);
+}
+.chat-bar:hover { background: #8d6e63; }
+.chat-page .chat-bar { display: none; }
+
+/* Home: the big round avatar and "Hello, name!" */
+body:not(.app) .hello { gap: 50px; margin: 6px 0 34px; }
+body:not(.app) .hello .headshot.big { width: 150px; height: 150px; background: #d4d4d4; }
+body:not(.app) .hello h2 { font-size: 40px; font-weight: 400; color: #191919; }
+.feed-moved { text-align: center; font-size: 12px; color: #757575; margin-top: 40px; }
+.feed-moved a { color: #00a2ff; }
+.app .feed-moved, body:not(.app) .home-feed-sec { display: none; }
+
+/* ---------- My Feed (app Home and the website page) ---------- */
+.feed { background: #fff; padding: 0 22px; box-shadow: 0 1px 2px rgba(25,25,25,.12); }
+.feed-form { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px 0; border-bottom: 1px solid #e3e3e3; }
+.feed-form input { flex: 1; min-width: 0; height: 38px; padding: 0 10px; border: 1px solid #b8b8b8; border-radius: 3px; font-size: 16px; background: #fff; color: #191919; }
+.feed-form .btn { margin: 0; height: 38px; padding: 0 18px; font-size: 16px; font-weight: 400; }
+.feed-err { flex-basis: 100%; color: #d86868; font-size: 14px; }
+.feed-post { display: flex; gap: 22px; padding: 18px 0; border-bottom: 1px solid #e3e3e3; }
+.feed-head { width: 84px; height: 84px; flex-shrink: 0; border-radius: 50%; overflow: hidden; background: #d4d4d4; }
+.feed-head img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.feed-body { min-width: 0; padding-top: 6px; }
+.feed-name { color: #00a2ff; font-size: 18px; }
+.feed-text { margin: 10px 0 6px; font-size: 18px; font-weight: 300; color: #393b3d; line-height: 1.4; overflow-wrap: anywhere; }
+.feed-body time { font-size: 14px; color: #b8b8b8; }
+.feed-card { display: flex; gap: 30px; padding: 26px 0 30px; border-top: 4px solid; }
+.feed-list + .feed-cards .feed-card:first-child { margin-top: 14px; }
+.feed-card.games { border-color: #02b757; color: #02b757; }
+.feed-card.avatar { border-color: #e8861b; color: #e8861b; }
+.feed-card.friends { border-color: #00a2ff; color: #3b8bdc; }
+.feed-ic { flex-shrink: 0; width: 70px; display: grid; place-items: center; padding-top: 8px; }
+.feed-ic svg { width: 64px; height: 56px; }
+.feed-card h3 { font-size: 34px; font-weight: 400; color: #191919; margin-bottom: 14px; }
+.feed-card p { font-size: 18px; font-weight: 300; color: #393b3d; line-height: 1.45; }
+.feed-card p a { color: #00a2ff; }
+.feed-game img { display: block; width: 100%; max-width: 420px; aspect-ratio: 16 / 9; object-fit: cover; margin-top: 18px; }
+.feed-avatars { display: flex; gap: 14px; margin-top: 18px; }
+.feed-avatars img { width: 25%; max-width: 90px; aspect-ratio: 1; object-fit: contain; }
+/* Tablet: the feed is a box half the width, like the 2018 iPad Home */
+/* MyFeedButton: half the width, centred, 32px tall, the white 3px-corner button (gr-btn-white-3px), pressed
+   #f2f2f2; 45px above (60 less the carousel padding) and 60px below; SourceSans 20 "View My Feed" */
+.app .home-feed-sec { padding: 45px 0 60px; text-align: center; }
+.my-feed-btn {
+  display: inline-grid; place-items: center; width: 50%; height: 32px; border: 1px solid transparent; border-image: url(img/ui/feed/btn-white.png) 9 fill / 1px stretch;
+  font: 400 20px/1 'Source Sans 3', 'Source Sans Pro', sans-serif; color: #1b2a35; -webkit-tap-highlight-color: transparent;
+}
+.my-feed-btn:active { border-image-source: url(img/ui/feed/btn-white-pressed.png); }
+.app #page-feed { padding: 14px 12px 0; }
+.app #page-feed .feed { max-width: 760px; }
+@media (max-width: 480px) {
+  .feed { padding: 0 14px; }
+  .feed-post { gap: 16px; }
+  .feed-head { width: 64px; height: 64px; }
+  .feed-card { gap: 18px; }
+  .feed-ic { width: 52px; }
+  .feed-ic svg { width: 48px; height: 42px; }
+  .feed-card h3 { font-size: 26px; }
+  .feed-card p, .feed-text { font-size: 16px; }
+}
+#page-feed .feed { max-width: 640px; }
+
+/* ---------- App About screen (the "i" on the welcome screen) ---------- */
+.land-about { display: none; }
+.app .land-about:not([hidden]) {
+  position: fixed; inset: 0; z-index: 30; display: flex; flex-direction: column; align-items: center;
+  padding: calc(14vh + env(safe-area-inset-top)) 18px calc(14px + env(safe-area-inset-bottom)); overflow-y: auto;
+  background: #c7c7c7; color: #191919; text-align: center; font-family: Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+.la-logo { display: block; width: 112px; height: 112px; object-fit: contain; }
+.la-tm { margin-top: 11vh; font-size: 19px; line-height: 1.35; max-width: 480px; }
+.la-links { margin-top: 9vh; font-size: 22px; }
+.la-links a { color: #2a9d9a; text-decoration: underline; }
+.la-links a:active { background: rgba(42,157,154,.35); }
+.la-url { margin-top: 8vh; font-size: 21px; }
+.la-switches { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; margin-top: auto; padding-top: 24px; }
+.la-switches .land-switch { margin: 0; padding: 4px 6px; color: #2a9d9a; text-shadow: none; font-weight: 400; font-size: 14px; }
+.la-ua { margin-top: 10px; font-size: 12px; color: #393b3d; word-break: break-all; }
+
+/* ---------- Game details on the phone app (2018): inset thumbnail, title, By, a wide Play, favorites and
+   votes, then About / Store / Leaderboards / Servers tabs ---------- */
+.phone #page-game { padding: 0; }
+.phone .detail { padding: 12px 12px 0; border-radius: 0; box-shadow: none; background: #fff; }
+.phone .detail-info { padding: 8px 0 0; }
+.phone .detail-info h1 { font-size: 27px; font-weight: 400; color: #191919; }
+.phone .detail-info .by { font-size: 15px; color: #b8b8b8; margin-top: 4px; padding-bottom: 8px; border-bottom: 1px solid #e3e3e3; }
+.phone .detail-info .by b { font-weight: 400; color: #00a2ff; }
+.phone .gd-actions { padding: 22px 12px; border-bottom: 1px solid #e3e3e3; }
+.phone .gd-more { display: none; }
+.phone .gd-actions .play { height: 54px; margin: 0; }
+.phone .gd-actions .play svg { display: none; }
+.phone .play-text { display: inline; font-size: 23px; font-weight: 400; }
+.phone .gd-social { align-items: center; margin: 0; padding: 20px 0 22px; gap: 24px; }
+.phone .gd-fav { flex-direction: row; gap: 6px; font-size: 18px; color: #f6b702; }
+.phone .gd-fav img { width: 34px; height: 34px; filter: sepia(1) saturate(6) hue-rotate(5deg) brightness(1.05); opacity: .85; }
+.phone .gd-fav.on img { opacity: 1; }
+.phone .gd-votes { grid-template-columns: auto auto 1fr auto auto; column-gap: 4px; }
+.phone .gd-vote svg { width: 26px; height: 26px; fill: none; stroke-width: 1.8; }
+.phone .gd-vote.up svg { stroke: #02b757; }
+.phone .gd-vote.down svg { stroke: #d86868; }
+.phone .gd-vote.up.on svg { fill: #02b757; }
+.phone .gd-vote.down.on svg { fill: #d86868; }
+.phone .gd-vote.up { grid-column: 1; grid-row: 1; }
+.phone .gd-votes b.up { grid-column: 2; grid-row: 1; align-self: end; font-size: 16px; font-weight: 400; }
+.phone .gd-bar { grid-column: 2 / 5; grid-row: 1; align-self: start; margin-top: 2px; height: 5px; border-radius: 0;
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 17%, transparent 17% 20%); mask: repeating-linear-gradient(90deg, #000 0 17%, transparent 17% 20%); }
+.phone .gd-votes b.down { grid-column: 4; grid-row: 1; align-self: end; font-size: 16px; font-weight: 400; }
+.phone .gd-vote.down { grid-column: 5; grid-row: 1; }
+.phone .gd-share-row { display: flex; align-items: center; justify-content: space-between; padding: 6px 0 10px; border-top: 1px solid #e3e3e3; }
+.phone .gd-tabs { display: flex; overflow-x: auto; scrollbar-width: none; background: #fff; box-shadow: 0 1px 2px rgba(25,25,25,.15); margin-top: 10px; }
+.phone .gd-tabs button { flex: none; padding: 0 18px; height: 50px; font-size: 20px; }
+.phone .gd-tabs button.on { color: #191919; }
+.phone .gd-sec { display: none !important; padding: 0 12px; }
+.phone .gd-sec.on { display: block !important; }
+.phone #gd-about > h3 { margin: 0 -12px 10px; padding: 12px; background: #e3e3e3; font-size: 23px; font-weight: 300; color: #393b3d; }
+.phone #gd-about .stats { margin: 12px 0; padding: 12px; background: #fff; border-radius: 3px; }
